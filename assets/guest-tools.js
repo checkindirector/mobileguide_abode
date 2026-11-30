@@ -2,9 +2,9 @@ import { arrival } from './content.js';
 import { guides, parking, wifiPasswordNotice } from './operations.js';
 
 export const applianceAreas = [
-  { id:'room', icon:'room', title:['객실 안내','In your room','客室案内','客房指南','客房指南'], hint:['냉난방·프로젝터·스피커','Heating, projector and speaker','冷暖房・プロジェクター・スピーカー','冷暖设备、投影仪与音箱','冷暖設備、投影機與喇叭'] },
-  { id:'kitchen', icon:'food', title:['주방·가전','Kitchen appliances','キッチン・家電','厨房与电器','廚房與家電'], hint:['인덕션·환풍기·정수기','Induction hob, fan and water dispensers','IH調理器・換気扇・浄水器','电磁炉、排风扇和净水器','電磁爐、排風扇與飲水機'] },
-  { id:'supplies', icon:'bag', title:['공용 비품','Shared supplies','共用備品','公共备品','公共備品'], hint:['수건과 2층 게스트 박스','Towels and the floor 2 guest box','タオルと2階のゲストボックス','毛巾和 2 楼客用备品箱','毛巾與 2 樓旅客備品箱'] },
+  { id:'room', icon:'room', title:['객실','In your room','客室','客房','客房'] },
+  { id:'kitchen', icon:'food', title:['주방','Kitchen','キッチン','厨房','廚房'] },
+  { id:'supplies', icon:'bag', title:['공용 비품','Shared supplies','共用備品','公共备品','公共備品'] },
 ];
 
 const getGuide = (id) => guides.find((guide) => guide.id === id);
@@ -17,7 +17,7 @@ export const helpTopics = [
   { id:'early', route:'guide/luggage', title:['얼리 체크인','Early check-in','早めのチェックイン','提前入住','提前入住'], words:'얼리체크인|일찍도착|조기입실|early check in|arrive early|早め|アーリーチェックイン|提前入住|提早抵達', answer:getGuide('luggage').lead },
   { id:'checkout', route:'guide/check-in/checkout', title:['체크아웃 시간','Check-out time','チェックアウト時刻','退房时间','退房時間'], words:'체크아웃|퇴실|몇시까지|check out|departure time|チェックアウト|退室|退房', answer:checkin.lead },
   { id:'luggage', route:'guide/luggage', title:['짐 보관','Luggage storage','荷物預かり','行李寄存','行李寄存'], words:'짐보관|짐맡|짐|캐리어|가방|레이트체크아웃|luggage|baggage|suitcase|bags|late checkout|荷物|レイト|行李|延后退房|延後退房', answer:getGuide('luggage').lead },
-  { id:'supplies', route:'guide/facilities/supplies', title:['공용 비품','Shared supplies','共用備品','公共备品','公共備品'], words:'수건|타월|비품|게스트박스|towel|guest box|supplies|タオル|備品|毛巾|备品|備品', answer:facilities.items.find(({ area }) => area === 'supplies').text },
+  { id:'supplies', route:'guide/facilities/supplies/towels', title:['공용 비품','Shared supplies','共用備品','公共备品','公共備品'], words:'수건|타월|비품|게스트박스|towel|guest box|supplies|タオル|備品|毛巾|备品|備品', answer:facilities.items.find(({ area }) => area === 'supplies').text },
   { id:'wifi', route:'guide/wifi', title:['Wi-Fi 연결','Wi-Fi connection','Wi-Fi接続','连接 Wi-Fi','連線 Wi-Fi'], words:'와이파이|wifi|인터넷|비밀번호|internet|wi-fi|password|パスワード|网络|網路|密码|密碼', answer:getGuide('wifi').items[0].text.map((instruction,index) => `${instruction} ${wifiPasswordNotice.title[index]} ${wifiPasswordNotice.text[index]}`) },
   { id:'parking', route:'location/parking', title:['주차 안내','Parking','駐車場','停车','停車'], words:'주차|parking|駐車|停车|停車', answer:parking },
   { id:'laundry', route:'guide/laundry', title:['세탁·건조','Laundry & drying','洗濯・乾燥','洗衣与烘干','洗衣與烘乾'], words:'세탁|건조|드럼|laundry|washer|dryer|洗濯|乾燥|洗衣|烘干|烘乾', answer:getGuide('laundry').lead },

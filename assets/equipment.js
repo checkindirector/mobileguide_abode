@@ -34,6 +34,7 @@ export const applianceItems = [
     ],
     title:['바닥난방·온수·전기장판','Floor heating, hot water and heated mats','床暖房・お湯・電気マット','地暖、热水与电热垫','地暖、熱水與電熱墊'],
     model:'Rinnai · 3F RC610-27KF / 4F R324-25MF',
+    manuals:[['R324','https://old25.rinnai.co.kr/product/R324_eng.pdf']],
     controls:[
       ['난방 / HEAT', ['바닥을 데울 때는 벽 조절기의 난방이나 온돌 표시를 확인하세요. 온도는 벽 조절기에서 조절하세요.', 'For floor heating, look for 난방 or 온돌 on the wall controller. Adjust the temperature at the wall controller.', '床を暖めるときは壁の操作部で「난방」または「온돌」を確認します。壁の操作部で温度を調節してください。', '使用地暖时，请在墙面控制器上查找「난방」或「온돌」。请在墙面控制器上调节温度。', '使用地暖時，請在壁面控制器上查看「난방」或「온돌」。請在壁面控制器上調節溫度。']],
       ['온수 / HOT WATER', ['온수 표시를 확인하고 수도를 온수 쪽으로 열어 물이 따뜻해질 때까지 잠시 기다리세요. 사용 전 손에 닿지 않게 물 온도를 먼저 확인하세요.', 'Check that hot water is enabled, turn the tap to hot and wait briefly. Check the water temperature before washing or showering.', '温水表示を確認して蛇口をお湯側に開き、少し待ちます。洗面やシャワーの前に湯温を確認してください。', '确认热水功能已开启，将水龙头转至热水侧并稍等。洗手或淋浴前请先确认水温。', '確認熱水功能已開啟，將水龍頭轉至熱水側並稍等。洗手或淋浴前請先確認水溫。']],
@@ -47,6 +48,7 @@ export const applianceItems = [
     ],
     title:['4층 빔프로젝터','4F projector','4階のプロジェクター','4 楼投影仪','4 樓投影機'],
     model:'Maxell MP-JU4001',
+    manuals:[['MP-JU4001J (日本語)','https://proj.maxell.co.jp/service/pdf/MP-JU4001J_m_simple_00jpn1.pdf']],
     photo:{ id:'guide-abode-projector-room', marks:[[80,17]], caption:['4층 실제 사진 · 거실 천장에 설치된 프로젝터','Fourth floor · Projector mounted on the lounge ceiling','4階の実物写真・リビング天井のプロジェクター','4 楼实拍 · 客厅天花板上的投影仪','4 樓實拍 · 客廳天花板上的投影機'] },
     controls:[
       ['⏻ · 3 SEC', ['프로젝터 리모컨의 빨간 전원 버튼을 3초간 누르세요.', 'Hold the red power button on the projector remote for three seconds.', 'プロジェクターのリモコンの赤い電源ボタンを3秒間長押しします。', '长按投影仪遥控器的红色电源键 3 秒。', '長按投影機遙控器的紅色電源鍵 3 秒。']],
@@ -68,44 +70,32 @@ export const applianceItems = [
     ],
   },
   {
-    id:'cooktop', area:'kitchen',
+    id:'hood', area:'kitchen',
     visuals:[
-      official('induction','Haatz IH-232S',['전원과 오른쪽 인덕션 화력 + / −','Power and the induction heat controls (+ / −) on the right','電源と右側のIH火力調節（+ / −）','电源与右侧火力调节（+ / −）','電源與右側火力調節（+ / −）']),
       guide('hood',['301호 주방 후드 · 조명, 풍량, 정지 버튼','Room 301 range hood · Light, fan speed and stop','301号室のレンジフード・照明、風量、停止ボタン','301 号房抽油烟机 · 照明、风速、停止按钮','301 號房抽油煙機 · 照明、風速、停止按鈕'])
     ],
-    title:['인덕션과 주방 후드','Induction cooktop and range hood','IH調理器とレンジフード','电磁炉与抽油烟机','電磁爐與抽油煙機'],
-    model:'Haatz IH-232S · SIH-30S',
-    photo:{ id:'guide-laundry', marks:[[32,56],[29,27]], caption:['301호 실제 사진 · 싱크대 오른쪽 검은 상판이 인덕션이고, 위의 스테인리스 기기가 후드입니다.','Room 301 · The black cooktop is to the right of the sink, with the stainless-steel hood above.','301号室の実物写真・流しの右の黒い面がIH、上のステンレス製の機器がフードです。','301 号房实拍 · 水槽右边的黑色台面是电磁炉，上方为不锈钢油烟机。','301 號房實拍 · 水槽右側的黑色檯面是電磁爐，上方為不鏽鋼抽油煙機。'] },
+    title:['주방 후드','Range hood','レンジフード','抽油烟机','抽油煙機'],
+    model:'Haatz SIH-30S',
+    manuals:[['SIH-30S','https://manuall.kr/haatz-sih-30s-cooker-hood/?page=2']],
+    photo:{ id:'guide-laundry', marks:[[29,27]], caption:['301호 실제 사진 · 인덕션 위 스테인리스 후드','Room 301 · Stainless-steel hood above the cooktop','301号室の実物写真・IHの上にあるステンレス製フード','301 号房实拍 · 电磁炉上方的不锈钢油烟机','301 號房實拍 · 電磁爐上方的不鏽鋼抽油煙機'] },
     controls:[
-      ['HOOD', ['조리 전에 팬 모양을 눌러 풍량을 1~3단으로 조절하세요. 해 모양으로 조명을 켜고 끄며, 네모 버튼을 누르면 팬이 멈춥니다.', 'Tap the fan symbol to choose speed 1–3 before cooking. The sun toggles the light, and the square stops the fan.', '調理前にファンマークを押し、風量を1〜3から選びます。太陽マークで照明を切り替え、四角いボタンでファンを停止します。', '烹饪前，按风扇图标选择 1 至 3 档。太阳图标开关照明，方形按钮停止风扇。', '烹調前，按風扇圖示選擇 1 至 3 檔。太陽圖示開關照明，方形按鈕停止風扇。']],
+      ['풍량 / FAN SPEED', ['조리 전에 팬 모양을 눌러 풍량을 1~3단으로 조절하세요.', 'Tap the fan symbol to choose speed 1–3 before cooking.', '調理前にファンマークを押し、風量を1〜3から選びます。', '烹饪前，按风扇图标选择 1 至 3 档。', '烹調前，按風扇圖示選擇 1 至 3 檔。']],
+      ['조명 / LIGHT', ['해 모양을 눌러 조명을 켜거나 끄세요.', 'Tap the sun symbol to turn the light on or off.', '太陽マークで照明のオン・オフを切り替えます。', '按太阳图标开关照明。', '按太陽圖示開關照明。']],
+      ['정지 / STOP', ['조리를 마치면 네모 버튼을 눌러 팬을 멈추세요.', 'Tap the square button to stop the fan after cooking.', '調理後は四角いボタンでファンを停止します。', '烹饪结束后，按方形按钮停止风扇。', '烹調結束後，按方形按鈕停止風扇。']],
+    ],
+  },
+  {
+    id:'cooktop', area:'kitchen',
+    visuals:[
+      official('induction','Haatz IH-232S',['전원과 오른쪽 인덕션 화력 + / −','Power and the induction heat controls (+ / −) on the right','電源と右側のIH火力調節（+ / −）','电源与右侧火力调节（+ / −）','電源與右側火力調節（+ / −）'])
+    ],
+    title:['인덕션','Induction cooktop','IH調理器','电磁炉','電磁爐'],
+    model:'Haatz IH-232S',
+    manuals:[['IH-232S','https://www.haatz.com/upload/manual/202601/1767614269_m0152470_20260105205749.pdf']],
+    photo:{ id:'guide-laundry', marks:[[32,56]], caption:['301호 실제 사진 · 싱크대 오른쪽 검은 인덕션 상판','Room 301 · Black cooktop to the right of the sink','301号室の実物写真・流しの右にある黒いIH調理器','301 号房实拍 · 水槽右侧的黑色电磁炉','301 號房實拍 · 水槽右側的黑色電磁爐'] },
+    controls:[
       ['⏻ → INDUCTION + / −', ['인덕션용 냄비나 팬을 화구 가운데에 놓으세요. 전원을 약 1초간 누른 뒤 오른쪽 Induction + / −로 화력을 조절하세요. 왼쪽 Timer는 작동 시간을 설정합니다.', 'Centre an induction-compatible pan on the cooking zone. Hold Power for about one second, then adjust the heat with Induction + / − on the right. Timer on the left sets the cooking time.', 'IH対応の鍋を加熱部の中央に置きます。電源を約1秒押し、右側のInduction + / −で火力を調節します。左側のTimerで時間を設定できます。', '将电磁炉适用的锅放在炉区中央。按住电源键约 1 秒，再用右侧 Induction + / − 调节火力。左侧 Timer 用于设置时间。', '將電磁爐適用的鍋放在爐區中央。按住電源鍵約 1 秒，再用右側 Induction + / − 調整火力。左側 Timer 用於設定時間。']],
       ['H', ['조리를 마치면 전원을 끄세요. H가 표시되면 상판이 아직 뜨거우니 손대지 마세요.', 'Switch off after cooking. The H indicator means the glass is still hot. Keep your hands off it.', '調理後は電源を切ります。Hの表示中は天板が熱いため触れないでください。', '烹饪后请关闭电源。显示 H 表示台面仍热，请勿触摸。', '烹調後請關閉電源。顯示 H 代表檯面仍熱，請勿觸摸。']],
-    ],
-  },
-  {
-    id:'purifier-3f', area:'kitchen',
-    visuals:[
-      official('chungho','Chungho WP-30C9460BN',['앞면의 온도 선택과 취수 버튼','Front temperature and dispense buttons','前面の温度選択と注水ボタン','正面的温度选择与出水按钮','正面的溫度選擇與出水按鈕']),
-      guide('purifier-3f',['물 온도 선택 → 컵을 놓고 취수','Choose water temperature → Place a cup and dispense','水温を選択 → コップを置いて注水','选择水温 → 放杯取水','選擇水溫 → 放杯取水'])
-    ],
-    title:['3층 냉온정수기','3F hot and cold water dispenser','3階の温冷浄水器','3 楼冷热饮水机','3 樓冷熱飲水機'],
-    model:'Chungho WP-30C9460BN',
-    controls:[
-      ['냉수 / 정수 / 온수', ['컵을 출수구 아래에 놓고 냉수, 정수 또는 온수를 선택하세요. 정수는 실온 물입니다.', 'Place a cup below the spout. Choose 냉수 (cold), 정수 (room temperature) or 온수 (hot).', '注ぎ口の下にコップを置き、「냉수」冷水、「정수」常温水、「온수」温水を選びます。', '将杯子放在出水口下方，选择「냉수」冷水、「정수」常温水或「온수」热水。', '將杯子放在出水口下方，選擇「냉수」冷水、「정수」常溫水或「온수」熱水。']],
-      ['취수 / DISPENSE', ['앞면의 취수 버튼을 눌러 물을 받으세요. 온수 선택 시 버튼이 빨간색으로 표시되니 화상에 주의하세요.', 'Touch 취수 on the front to dispense. The button turns red when hot water is selected. Take care to avoid burns.', '前面の「취수」を押して注ぎます。温水を選ぶとボタンが赤く光ります。やけどにご注意ください。', '按正面的「취수」出水。选择热水时按钮会变红，请小心烫伤。', '按正面的「취수」出水。選擇熱水時按鈕會變紅，請小心燙傷。']],
-    ],
-  },
-  {
-    id:'purifier-4f', area:'kitchen',
-    visuals:[
-      official('cuckoo','Cuckoo CP-AD011UGW',['수전 손잡이를 여는 방향','Which way to open the tap handle','蛇口のハンドルを開く方向','打开龙头手柄的方向','打開龍頭把手的方向']),
-      guide('purifier-4f',['정수 전용 수전의 손잡이를 돌려 물을 받으세요.','Turn the handle on the dedicated filtered-water tap.','浄水専用の蛇口のハンドルを回します。','转动净水专用龙头的手柄取水。','轉動淨水專用龍頭的把手取水。'])
-    ],
-    title:['4층 직수 정수기','4F filtered-water tap','4階の浄水専用の蛇口','4 楼净水龙头','4 樓淨水龍頭'],
-    model:'Cuckoo CP-AD011UGW',
-    controls:[
-      ['TAP', ['싱크대의 정수 전용 수전에 컵을 대고 손잡이를 돌리세요. 이 제품은 가열 기능이 없는 직수형입니다.', 'Place a cup under the dedicated filtered-water tap and turn its handle. This unit does not heat the water.', '浄水専用の蛇口にコップを置き、ハンドルを回します。この機種に加熱機能はありません。', '将杯子放在净水专用龙头下并转动手柄。此机型不加热。', '將杯子放在淨水專用龍頭下並轉動把手。此機型無加熱功能。']],
-      ['OFF', ['물을 받은 뒤 수전을 잠가 주세요. 출수할 때 잠깐 생기는 작은 기포는 정상입니다.', 'Close the tap when finished. Small bubbles that appear briefly while filling are normal here.', '注ぎ終わったら蛇口を閉めてください。注いだ直後の小さな気泡は正常です。', '取水后关闭龙头。出水时短暂出现小气泡属于正常现象。', '取水後關閉龍頭。出水時短暫出現小氣泡屬正常現象。']],
     ],
   },
   {
@@ -134,6 +124,34 @@ export const applianceItems = [
     controls:[
       ['WATER · MAX', ['포트를 받침에서 들어 물만 넣고 MAX 표시를 넘기지 마세요. 뚜껑을 닫은 뒤 받침에 올리세요.', 'Lift the kettle off the base and fill with water only, below MAX. Close the lid and set it back on the base.', 'ケトルを台から外し、MAXを超えないよう水だけを入れます。ふたを閉めて台に戻します。', '把水壶从底座取下，只加水且不得超过 MAX 线。合盖后放回底座。', '將水壺從底座取下，只加水且勿超過 MAX 線。蓋好後放回底座。']],
       [power, ['손잡이 아래의 스위치를 아래로 눌러 켜세요. 끓인 뒤에는 손잡이로 들고, 주둥이의 증기에 주의하세요.', 'Press the switch below the handle down to turn it on. When pouring, use the handle and keep clear of steam from the spout.', '持ち手の下のスイッチを押し下げて電源を入れます。注ぐ際は持ち手を使い、注ぎ口の蒸気に注意してください。', '向下按手柄下方的开关。倒水时握住把手，小心壶嘴蒸气。', '將手把下方的開關往下按。倒水時握住把手，小心壺嘴蒸氣。']],
+    ],
+  },
+  {
+    id:'purifier-3f', area:'kitchen',
+    visuals:[
+      official('chungho','Chungho WP-30C9460BN',['앞면의 온도 선택과 취수 버튼','Front temperature and dispense buttons','前面の温度選択と注水ボタン','正面的温度选择与出水按钮','正面的溫度選擇與出水按鈕']),
+      guide('purifier-3f',['물 온도 선택 → 컵을 놓고 취수','Choose water temperature → Place a cup and dispense','水温を選択 → コップを置いて注水','选择水温 → 放杯取水','選擇水溫 → 放杯取水'])
+    ],
+    title:['3층 냉온정수기','3F hot and cold water dispenser','3階の温冷浄水器','3 楼冷热饮水机','3 樓冷熱飲水機'],
+    model:'Chungho WP-30C9460BN',
+    manuals:[['WP-30C9460BN','https://www.chungho.co.kr/newch/admin/manual/202405290953002979.pdf']],
+    controls:[
+      ['냉수 / 정수 / 온수', ['컵을 출수구 아래에 놓고 냉수, 정수 또는 온수를 선택하세요. 정수는 실온 물입니다.', 'Place a cup below the spout. Choose 냉수 (cold), 정수 (room temperature) or 온수 (hot).', '注ぎ口の下にコップを置き、「냉수」冷水、「정수」常温水、「온수」温水を選びます。', '将杯子放在出水口下方，选择「냉수」冷水、「정수」常温水或「온수」热水。', '將杯子放在出水口下方，選擇「냉수」冷水、「정수」常溫水或「온수」熱水。']],
+      ['취수 / DISPENSE', ['앞면의 취수 버튼을 눌러 물을 받으세요. 온수 선택 시 버튼이 빨간색으로 표시되니 화상에 주의하세요.', 'Touch 취수 on the front to dispense. The button turns red when hot water is selected. Take care to avoid burns.', '前面の「취수」を押して注ぎます。温水を選ぶとボタンが赤く光ります。やけどにご注意ください。', '按正面的「취수」出水。选择热水时按钮会变红，请小心烫伤。', '按正面的「취수」出水。選擇熱水時按鈕會變紅，請小心燙傷。']],
+    ],
+  },
+  {
+    id:'purifier-4f', area:'kitchen',
+    visuals:[
+      official('cuckoo','Cuckoo CP-AD011UGW',['수전 손잡이를 여는 방향','Which way to open the tap handle','蛇口のハンドルを開く方向','打开龙头手柄的方向','打開龍頭把手的方向']),
+      guide('purifier-4f',['정수 전용 수전의 손잡이를 돌려 물을 받으세요.','Turn the handle on the dedicated filtered-water tap.','浄水専用の蛇口のハンドルを回します。','转动净水专用龙头的手柄取水。','轉動淨水專用龍頭的把手取水。'])
+    ],
+    title:['4층 직수 정수기','4F filtered-water tap','4階の浄水専用の蛇口','4 楼净水龙头','4 樓淨水龍頭'],
+    model:'Cuckoo CP-AD011UGW',
+    manuals:[['CP-AD011UGW','https://cdn.cuckoo.co.kr/upload_cuckoo/_bo_rep/manual/file_a83bac30-b2ee-4e9b-a68f-fa11c20bd1aa.pdf']],
+    controls:[
+      ['TAP', ['싱크대의 정수 전용 수전에 컵을 대고 손잡이를 돌리세요. 이 제품은 가열 기능이 없는 직수형입니다.', 'Place a cup under the dedicated filtered-water tap and turn its handle. This unit does not heat the water.', '浄水専用の蛇口にコップを置き、ハンドルを回します。この機種に加熱機能はありません。', '将杯子放在净水专用龙头下并转动手柄。此机型不加热。', '將杯子放在淨水專用龍頭下並轉動把手。此機型無加熱功能。']],
+      ['OFF', ['물을 받은 뒤 수전을 잠가 주세요. 출수할 때 잠깐 생기는 작은 기포는 정상입니다.', 'Close the tap when finished. Small bubbles that appear briefly while filling are normal here.', '注ぎ終わったら蛇口を閉めてください。注いだ直後の小さな気泡は正常です。', '取水后关闭龙头。出水时短暂出现小气泡属于正常现象。', '取水後關閉龍頭。出水時短暫出現小氣泡屬正常現象。']],
     ],
   },
   {

@@ -89,6 +89,12 @@ const strings = {
   deviceVisuals:['사진과 사용 도해','Photos and illustrated instructions','写真と操作図','照片与操作图','照片與操作圖'],
   swipePhotos:['좌우로 넘기기','Swipe left or right','左右にスワイプ','左右滑动','左右滑動'],
   deviceJump:['기기 바로가기','Jump to a device','機器の案内へ','跳转至设备','跳轉至設備'],
+  deviceStepsTitle:['사용 순서','How to use','使い方','使用步骤','使用步驟'],
+  deviceAccessTitle:['이용 안내','How to find supplies','備品の利用案内','备品领取指南','備品領取指南'],
+  deviceResources:['추가 자료','More resources','追加資料','更多资料','更多資料'],
+  deviceLocationPhoto:['설치 위치 사진','Location photo','設置場所の写真','安装位置照片','安裝位置照片'],
+  deviceManual:['사용 설명서','User manual','取扱説明書','使用说明书','使用說明書'],
+  facilityCategories:['시설 분류','Facility categories','設備の分類','设施分类','設施分類'],
   menuOpen:['메뉴 열기','Open menu','メニューを開く','打开菜单','開啟選單'],
   menuClose:['메뉴 닫기','Close menu','メニューを閉じる','关闭菜单','關閉選單'],
   backToGuide:['가이드 목록','Back to guide','ガイド一覧へ','返回指南列表','返回指南列表'],
@@ -120,8 +126,7 @@ const strings = {
   allRooms:['모든 호실','All rooms','全客室','所有房间','所有房間'],
   incheon:['인천공항','Incheon Airport','仁川空港','仁川机场','仁川機場'],
   gimpo:['김포공항','Gimpo Airport','金浦空港','金浦机场','金浦機場'],
-  backToFacilities:['시설 안내','Back to facilities','設備案内に戻る','返回设施指南','返回設施指南'],
-  applianceTitle:['냉난방·주방기기·비품 안내','Room appliances & supplies','冷暖房・キッチン家電・備品','冷暖设备、厨房电器与备品','冷暖設備、廚房家電與備品'],
+  backToFacilities:['시설 목록','Back to facilities','設備一覧へ','返回设施列表','返回設施列表'],
 };
 
 export function translate(value, language) {
