@@ -28,7 +28,8 @@ export const applianceItems = [
   },
   {
     id:'heating', area:'room', symbol:'floorHeat',
-    tileTitle:['난방·온수\n전기장판','Heating, hot water & heated mats','暖房・給湯・電気マット','地暖·热水·电热垫','地暖·熱水·電熱墊'],
+    tileTitle:['난방·온수','Heating & hot water','暖房・給湯','地暖与热水','地暖與熱水'],
+    tileHint:['전기장판 사용법 포함','Includes heated mat guide','電気マットの使い方も掲載','含电热垫使用指南','含電熱墊使用指南'],
     visuals:[
       official('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕']),
       official('rinnai-r324','Rinnai R324',['4층 · 전원과 난방 조절','4F · Power and heating control','4階・電源と暖房調節','4 楼 · 电源与暖气调节','4 樓 · 電源與暖氣調節']),

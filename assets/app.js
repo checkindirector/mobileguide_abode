@@ -483,10 +483,10 @@ function appliancePage(guide) {
   const active = (facilityAreas.get(route) ?? applianceAreas[0]).id;
   const tabs = [...facilityAreas].map(([href,{ id,title }]) =>
     `<a href="#${href}" id="facility-tab-${id}"${active === id ? ' aria-current="page"' : ''}>${localize(title)}</a>`).join('');
-  const tiles = guide.items.filter(({ area }) => area === active).map(({ id,symbol,title,tileTitle }) => {
+  const tiles = guide.items.filter(({ area }) => area === active).map(({ id,symbol,title,tileTitle,tileHint }) => {
     return `<li><a class="facility-tile" id="facility-link-${id}" href="#${facilitiesRoute}/${active}/${id}">
       <span class="facility-tile-symbol">${icon(symbol)}</span><span class="facility-tile-arrow">${icon('right')}</span>
-      <span class="facility-tile-title">${localize(tileTitle ?? title)}</span>
+      <span class="facility-tile-copy"><span class="facility-tile-title">${localize(tileTitle ?? title)}</span>${tileHint ? `<span class="facility-tile-hint">${localize(tileHint)}</span>` : ''}</span>
     </a></li>`;
   }).join('');
   return `${pageHeading('APPLIANCE GUIDE',localize(guide.title))}<div class="section content-section facility-list">

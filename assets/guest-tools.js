@@ -4,7 +4,7 @@ import { guides, parking, wifiPasswordNotice } from './operations.js';
 export const applianceAreas = [
   { id:'room', title:['객실','In your room','客室','客房','客房'] },
   { id:'kitchen', title:['주방','Kitchen','キッチン','厨房','廚房'] },
-  { id:'supplies', title:['공용 비품','Shared supplies','共用備品','公共备品','公共備品'] },
+  { id:'supplies', title:['수건·비품','Towels & supplies','タオル・備品','毛巾与备品','毛巾與備品'] },
 ];
 
 const getGuide = (id) => guides.find((guide) => guide.id === id);

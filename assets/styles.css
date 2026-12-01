@@ -374,7 +374,9 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-tile-symbol svg { width: 21px; height: 21px; }
 .facility-tile-arrow { align-self: center; color: var(--journal-umber); }
 .facility-tile-arrow svg { width: 15px; height: 15px; }
-.facility-tile-title { grid-column: 1 / -1; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.33; white-space: pre-line; overflow-wrap: anywhere; }
+.facility-tile-copy { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.facility-tile-title { display: block; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.33; }
+.facility-tile-hint { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .facility-detail h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
 .facility-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .facility-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: start; font-size: 15px; font-weight: 600; line-height: 1.35; }
@@ -392,7 +394,7 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-resources { margin-top: 23px; }
 .facility-resources .facility-rows { margin-top: 8px; }
 .facility-resources .facility-row { font-size: 14px; font-weight: 500; }
-:lang(ko) :is(.facility-row, .facility-tabs, .facility-tile-title, .facility-diagram figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ko) :is(.facility-row, .facility-tabs, .facility-tile-copy, .facility-diagram figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
 .guide-timing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-bottom: 18px; background: var(--line); border: 1px solid var(--line); }
 .guide-timing a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding: 11px 14px; background: var(--sand); }
 .guide-timing a:focus-visible { outline-offset: -3px; }
