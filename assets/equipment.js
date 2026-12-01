@@ -37,7 +37,7 @@ export const applianceItems = [
     id:'heating', area:'room', symbol:'floorHeat',
     title:['난방·온수','Heating & hot water','暖房・給湯','地暖与热水','地暖與熱水'],
     tileHint:['전기장판 사용법 포함','Includes heated mat guide','電気マットの使い方も掲載','含电热垫使用指南','含電熱墊使用指南'],
-    heatingTabs:[
+    heatingSections:[
       {
         id:'3f', title:['3층','3F','3階','3 楼','3 樓'],
         model:'Rinnai RC610-27KF',
@@ -189,7 +189,7 @@ export const applianceItems = [
       guide('guest-box',['엘리베이터로 2층에 올라가 복도의 게스트 박스를 이용하세요.','Take the elevator to floor 2 and find the guest box in the corridor.','エレベーターで2階へ。廊下にゲストボックスがあります。','坐电梯到二楼，在走廊找到客用备品箱。','搭電梯到二樓，在走廊找到旅客備品箱。'])
     ],
     title:['수건과 2층 게스트 박스','Towels and the floor 2 guest box','タオルと2階のゲストボックス','毛巾与 2 楼客用备品箱','毛巾與 2 樓旅客備品箱'],
-    photo:{ id:'hall', marks:[[68,76]], caption:['건물 1층 엘리베이터 · 2층 복도로 올라가세요.','Ground-floor elevator · Go up to the second-floor corridor.','建物1階のエレベーター・2階の廊下へ。','一楼电梯 · 请上到二楼走廊。','一樓電梯 · 請上到二樓走廊。'] },
+    photo:{ id:'hall', portrait:true, marks:[[68,76]], caption:['건물 1층 엘리베이터 · 2층 복도로 올라가세요.','Ground-floor elevator · Go up to the second-floor corridor.','建物1階のエレベーター・2階の廊下へ。','一楼电梯 · 请上到二楼走廊。','一樓電梯 · 請上到二樓走廊。'] },
     text:['한국식 수건을 제공합니다. 더 필요하면 <strong>2층 게스트 박스</strong>를 이용해 주세요. 대형 바디타월은 제공하지 않습니다.','Korean-size towels are provided. Find extras in the <strong>floor 2 guest box</strong>. Large bath towels are not provided.','韓国サイズのタオルを備えています。追加は<strong>2階のゲストボックス</strong>をご利用ください。大判バスタオルはありません。','提供韩式尺寸毛巾，额外毛巾在<strong>2 楼宾客备品箱</strong>。不提供大浴巾。','提供韓式尺寸毛巾，額外毛巾在<strong>2 樓旅客備品箱</strong>。無提供大浴巾。'],
   },
 ];

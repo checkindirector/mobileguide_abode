@@ -378,28 +378,30 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-tile-title { display: block; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.33; }
 .facility-tile-hint { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .facility-detail h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
-.facility-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.facility-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: start; font-size: 15px; font-weight: 600; line-height: 1.35; }
-.facility-row svg { width: 17px; height: 17px; color: var(--journal-umber); }
-.facility-row:is(:hover, :focus-visible), .facility-tile:is(:hover, :focus-visible), .facility-tabs a:hover { background: var(--sand); }
-.facility-row:focus-visible, .facility-tile:focus-visible, .facility-tabs a:focus-visible { outline-offset: -3px; }
-.facility-diagram .device-frame { width: 100%; }
-.facility-diagram figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
-.facility-heat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; margin: 8px 0; }
+.facility-tile:is(:hover, :focus-visible), .facility-tabs a:hover { background: var(--sand); }
+.facility-tile:focus-visible, .facility-tabs a:focus-visible { outline-offset: -3px; }
+.facility-detail .device-carousel { margin: 0; }
+.facility-detail .device-carousel[data-device-carousel] .device-track { gap: 8px; background: var(--paper); }
+.facility-detail .device-carousel[data-device-carousel] .device-frame { flex-basis: calc(100% - 24px); }
+.facility-detail .device-carousel[data-device-carousel] .device-frame:last-child { margin-inline-end: 24px; }
+.facility-detail .device-carousel:not([data-device-carousel]) figcaption { min-height: 0; }
+.facility-heat-section + .facility-heat-section { margin-top: 28px; }
+.facility-heat-section > h2 { padding: 10px 12px; background: var(--sand); font-size: 22px; scroll-margin-top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 12px); }
+.facility-heat-section .facility-instructions { margin-top: 12px; }
+.facility-heat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; margin: 4px 0; }
 .facility-heat-tools .device-model { margin-top: 0; }
-.facility-heat-manual { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 3px 8px; color: var(--journal-umber); font-size: 14px; font-weight: 600; }
-.facility-heat-manual span { text-decoration: underline; text-underline-offset: .23em; }
-.facility-heat-manual svg { width: 15px; height: 15px; }
+.facility-manual, .facility-heat-manual { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--journal-umber); font-size: 14px; font-weight: 600; }
+.facility-manual { margin-top: 10px; }
+.facility-heat-manual { padding: 3px 8px; }
+:is(.facility-manual, .facility-heat-manual) span { text-decoration: underline; text-underline-offset: .23em; }
+:is(.facility-manual, .facility-heat-manual) svg { width: 15px; height: 15px; flex: none; }
 .facility-instructions { margin-top: 19px; }
 .facility-detail .device-steps { gap: 0; margin-top: 7px; }
 .facility-detail .device-steps li { padding: 9px 0; border-bottom: 1px solid var(--line); background: transparent; }
 .facility-detail .device-steps li:first-child { border-top: 1px solid var(--line); }
 .facility-detail .device-step-index { width: 22px; height: 22px; margin-top: 1px; font-size: 12px; }
 .facility-detail .device-control { margin-bottom: 2px; font-size: 13px; font-weight: 650; }
-.facility-resources { margin-top: 23px; }
-.facility-resources .facility-rows { margin-top: 8px; }
-.facility-resources .facility-row { font-size: 14px; font-weight: 500; }
-:lang(ko) :is(.facility-row, .facility-tabs, .facility-tile-copy, .facility-diagram figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ko) :is(.facility-tabs, .facility-tile-copy) { word-break: keep-all; overflow-wrap: anywhere; }
 .guide-timing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-bottom: 18px; background: var(--line); border: 1px solid var(--line); }
 .guide-timing a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding: 11px 14px; background: var(--sand); }
 .guide-timing a:focus-visible { outline-offset: -3px; }
@@ -414,11 +416,13 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .device-detail { margin-top: 28px; padding-top: 22px; }
 .device-model { font-size: 14px; line-height: 1.5; margin-top: 5px; color: #434343; font-weight: 500; overflow-wrap: anywhere; }
 .device-carousel { margin: 13px 0 0; min-width: 0; }
-.device-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
+.device-track { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
 .device-track::-webkit-scrollbar { display: none; }
 .device-frame { flex: 0 0 100%; min-width: 0; aspect-ratio: 4 / 3; scroll-snap-align: start; position: relative; display: grid; border: 0; padding: 0; background: #eee8df; }
 .device-frame:focus-visible { outline-offset: -4px; }
-.device-frame img { height: 100%; min-height: 0; object-fit: contain; }
+.device-image { position: absolute; inset: 0; }
+.device-image-portrait { width: 56.25%; margin-inline: auto; }
+.device-frame img { height: 100%; object-fit: contain; }
 .device-photo-marker { position: absolute; top: var(--y); left: var(--x); translate: -50% -50%; width: clamp(42px, 12vw, 54px); aspect-ratio: 1; border: 4px solid var(--device-marker); border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1px #fff; background: #dc142416; pointer-events: none; }
 .device-photo-expand { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 32px; height: 32px; background: var(--paper); }
 .device-frame[aria-description] .device-photo-expand { right: auto; left: 8px; }

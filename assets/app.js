@@ -49,10 +49,12 @@ const navigation = [['home','home'], ['rooms','room'], ['location','pin'], ['gui
 const facilitiesRoute = 'guide/facilities';
 const facilityAreas = new Map(applianceAreas.map((area) => [`${facilitiesRoute}/${area.id}`, area]));
 const facilityDeviceRoute = ({ area,id }) => `${facilitiesRoute}/${area}/${id}`;
-const heatingTabRoute = (device,tab,index) => `${facilityDeviceRoute(device)}${index ? `/${tab.id}` : ''}`;
+const heatingSectionId = (section) => `heating-${section.id}`;
 const facilityDevices = new Map(applianceItems.flatMap((device) => {
-  if (!device.heatingTabs) return [[facilityDeviceRoute(device), device]];
-  return device.heatingTabs.map((tab,index) => [heatingTabRoute(device,tab,index), device]);
+  const detail = facilityDeviceRoute(device);
+  const sectionLinks = (device.heatingSections ?? []).slice(1).map((section) =>
+    [`${detail}/${section.id}`, {device,sectionTarget:heatingSectionId(section)}]);
+  return [[detail, {device}], ...sectionLinks];
 }));
 const sectionTargets = {
   'location/parking':'parking',
@@ -68,10 +70,9 @@ const helpPanel = document.querySelector('#help-panel');
 const helpTrigger = document.querySelector('#help-trigger');
 const languagePicker = document.querySelector('#language');
 const photoById = new Map(photos.map((photo) => [photo.id, photo]));
-const heatingGalleryId = (device,tab) => `${device.id}-${tab.id}`;
 const deviceSlides = new Map(guides.flatMap(({ items }) => items)
-  .flatMap((device) => device.heatingTabs
-    ? device.heatingTabs.map((tab) => ({ ...tab,id:heatingGalleryId(device,tab) }))
+  .flatMap((device) => device.heatingSections
+    ? device.heatingSections.map((section) => ({ ...section,id:heatingSectionId(section) }))
     : [device])
   .filter(({ visuals }) => visuals)
   .map(({ id,area,photo,visuals }) => [id, !photo ? visuals : area ? [...visuals, photo] : [photo, ...visuals]]));
@@ -394,21 +395,22 @@ function deviceFrame(slide, index, primary = false) {
   const label = deviceSlideLabel(slide);
   const description = directPanelLabels[slide.id];
   return `<button type="button" class="device-frame" data-action="device-photo" data-value="${index}" data-caption="${label}" aria-label="${t('enlarge')} · ${label}"${description ? ` aria-description="${description}"` : ''}${index ? ' tabindex="-1"' : ''}>
-    <img src="${imagePath(slide.id)}" alt="" loading="${primary ? 'eager' : 'lazy'}" decoding="async">${photoMarkers(slide.marks ?? [])}<span class="device-photo-expand">${icon('expand')}</span>
+    <span class="device-image${slide.portrait ? ' device-image-portrait' : ''}"><img src="${imagePath(slide.id)}" alt="" loading="${primary ? 'eager' : 'lazy'}" decoding="async">${photoMarkers(slide.marks ?? [])}</span>
+    <span class="device-photo-expand">${icon('expand')}</span>
   </button>`;
 }
 
-function deviceCarousel(deviceId, title) {
+function deviceCarousel(deviceId, title, eager = false) {
   const slides = deviceSlides.get(deviceId);
-  return `<figure class="device-carousel" data-device-carousel="${deviceId}" data-device-gallery="${deviceId}" role="group" aria-label="${title} · ${t('deviceVisuals')}">
+  return `<figure class="device-carousel" ${slides.length > 1 ? `data-device-carousel="${deviceId}" ` : ''}data-device-gallery="${deviceId}" role="group" aria-label="${title} · ${t('deviceVisuals')}">
     <div class="device-track">
-      ${slides.map((slide,index) => deviceFrame(slide,index)).join('')}
+      ${slides.map((slide,index) => deviceFrame(slide,index,eager && index === 0)).join('')}
     </div>
-    <div class="device-carousel-controls">
+    ${slides.length > 1 ? `<div class="device-carousel-controls">
       <button type="button" class="device-slide" data-action="device-slide" data-value="-1" aria-disabled="true" aria-label="${t('prev')}">${icon('left')}</button>
       <span><span>${t('swipePhotos')}</span><span class="device-counter" aria-live="polite">1 / ${slides.length}</span></span>
       ${iconAction('device-slide','right',t('next'),'device-slide','1')}
-    </div>
+    </div>` : ''}
     <figcaption>${deviceSlideLabel(slides[0])}</figcaption>
   </figure>`;
 }
@@ -433,17 +435,18 @@ function deviceArticle(device) {
   </article>`;
 }
 
-const deviceSlideIndex = (track) => Math.round(track.scrollLeft / track.clientWidth);
+const deviceSlideIndex = (track) => Math.round(track.scrollLeft / track.children[1].offsetLeft);
 
 function showDeviceSlide(carousel, offset) {
   const track = carousel.querySelector('.device-track');
   const index = Math.min(track.children.length - 1, Math.max(0, deviceSlideIndex(track) + offset));
-  track.scrollTo({ left:index * track.clientWidth, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  track.scrollTo({ left:track.children[index].offsetLeft, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 function updateDeviceSlide(track) {
-  const focusOnSlide = track.contains(document.activeElement);
   const carousel = track.parentElement;
+  if (!carousel.hasAttribute('data-device-carousel')) return;
+  const focusOnSlide = track.contains(document.activeElement);
   const index = deviceSlideIndex(track);
   const slide = track.children[index];
   const count = track.children.length;
@@ -470,13 +473,6 @@ function facilityHeading({ area,title,model }) {
   </header>`;
 }
 
-function facilityDiagram(slide) {
-  return `<figure class="facility-diagram">
-    ${deviceFrame(slide,0,true)}
-    <figcaption>${localize(slide.caption)}</figcaption>
-  </figure>`;
-}
-
 function facilityInstructions(device) {
   return `<section class="facility-instructions" aria-labelledby="device-instructions">
     <h2 id="device-instructions">${t(device.controls ? 'deviceStepsTitle' : 'deviceAccessTitle')}</h2>
@@ -485,41 +481,35 @@ function facilityInstructions(device) {
 }
 
 function heatingDetail(device) {
-  const active = device.heatingTabs.find((tab,index) => heatingTabRoute(device,tab,index) === route);
-  const tabs = device.heatingTabs.map((tab,index) =>
-    `<a href="#${heatingTabRoute(device,tab,index)}" id="heating-tab-${tab.id}"${tab === active ? ' aria-current="page"' : ''}>${localize(tab.title)}</a>`).join('');
-  const galleryId = heatingGalleryId(device,active);
-  const [diagram] = deviceSlides.get(galleryId) ?? [];
-  return `${facilityHeading(device)}<div class="section content-section facility-detail">
-    <nav class="facility-tabs" aria-label="${localize(device.title)}">${tabs}</nav>
-    <section aria-labelledby="heating-tab-${active.id}"${diagram ? ` data-device-gallery="${galleryId}"` : ''}>
-      ${diagram ? `<div class="facility-heat-tools">
-        <p class="device-model">${active.model}</p>
-        ${external(active.manual,`<span>${t('deviceOfficialManual')}</span>${icon('forward')}`,'facility-heat-manual')}
-      </div>${facilityDiagram(diagram)}` : ''}
-      ${facilityInstructions(active)}
-    </section>
-  </div>`;
+  const sections = device.heatingSections.map((section,index) => {
+    const id = heatingSectionId(section);
+    const title = localize(section.title);
+    return `<section class="facility-heat-section" aria-labelledby="${id}">
+      <h2 id="${id}" tabindex="-1">${title}</h2>
+      ${section.manual ? `<div class="facility-heat-tools">
+        <p class="device-model">${section.model}</p>
+        ${external(section.manual,`<span>${t('deviceOfficialManual')}</span>${icon('forward')}`,'facility-heat-manual')}
+      </div>` : ''}
+      ${section.visuals ? deviceCarousel(id,title,index === 0) : ''}
+      <div class="facility-instructions">${deviceInstructions(section)}</div>
+    </section>`;
+  }).join('');
+  return `${facilityHeading(device)}<div class="section content-section facility-detail">${sections}</div>`;
 }
 
 function applianceDetail(device) {
-  if (device.heatingTabs) return heatingDetail(device);
-  const { id,manuals = [] } = device;
-  const [primary, ...extra] = deviceSlides.get(id);
-  const resources = extra.map((slide,index) => action('device-photo',
-    `<span>${slide.kind ? localize(slide.caption) : t('deviceLocationPhoto')}</span>${icon('expand')}`,
-    'facility-row', index + 1));
-  resources.push(...manuals.map(([modelName,url]) => external(url,
-    `<span>${t('deviceManual')} · ${modelName}</span>${icon('forward')}`, 'facility-row')));
-  return `${facilityHeading(device)}<div class="section content-section facility-detail" data-device-gallery="${id}">
-    ${facilityDiagram(primary)}
+  if (device.heatingSections) return heatingDetail(device);
+  const { id,title,manuals = [] } = device;
+  return `${facilityHeading(device)}<div class="section content-section facility-detail">
+    ${deviceCarousel(id,localize(title),true)}
     ${facilityInstructions(device)}
-    ${resources.length ? `<section class="facility-resources" aria-labelledby="device-resources"><h2 id="device-resources">${t('deviceResources')}</h2><div class="facility-rows">${resources.join('')}</div></section>` : ''}
+    ${manuals.map(([modelName,url]) => external(url,
+      `<span>${t('deviceManual')} · ${modelName}</span>${icon('forward')}`, 'facility-manual')).join('')}
   </div>`;
 }
 
 function appliancePage(guide) {
-  const device = facilityDevices.get(route);
+  const device = facilityDevices.get(route)?.device;
   if (device) return applianceDetail(device);
   const active = (facilityAreas.get(route) ?? applianceAreas[0]).id;
   const tabs = [...facilityAreas].map(([href,{ id,title }]) =>
@@ -698,12 +688,13 @@ function render({ resetScroll = false, focus = false } = {}) {
   const search = document.querySelector('#place-query');
   if (search) search.value = placeQuery;
   main.classList.toggle('internal', key !== 'home');
-  const target = sectionTargets[route] ? document.getElementById(sectionTargets[route]) : null;
+  const sectionId = sectionTargets[route] ?? facilityDevices.get(route)?.sectionTarget;
+  const target = sectionId ? document.getElementById(sectionId) : null;
   if (target) jumpToSection(target,focus);
   else {
     if (resetScroll) window.scrollTo({ top:0, behavior:'instant' });
     if (focus) {
-      const returnDevice = facilityDevices.get(before);
+      const returnDevice = facilityDevices.get(before)?.device;
       const returnTile = returnDevice ? document.getElementById(`facility-link-${returnDevice.id}`) : null;
       const activeArea = main.querySelector('.facility-tabs [aria-current="page"]');
       (returnTile ?? activeArea ?? main).focus({ preventScroll:true });

@@ -91,8 +91,6 @@ const strings = {
   deviceJump:['기기 바로가기','Jump to a device','機器の案内へ','跳转至设备','跳轉至設備'],
   deviceStepsTitle:['사용 순서','How to use','使い方','使用步骤','使用步驟'],
   deviceAccessTitle:['이용 안내','How to find supplies','備品の利用案内','备品领取指南','備品領取指南'],
-  deviceResources:['추가 자료','More resources','追加資料','更多资料','更多資料'],
-  deviceLocationPhoto:['설치 위치 사진','Location photo','設置場所の写真','安装位置照片','安裝位置照片'],
   deviceManual:['사용 설명서','User manual','取扱説明書','使用说明书','使用說明書'],
   deviceOfficialManual:['공식 설명서','Official manual','公式取扱説明書','官方说明书','官方說明書'],
   facilityCategories:['시설 분류','Facility categories','設備の分類','设施分类','設施分類'],
