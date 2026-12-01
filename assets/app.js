@@ -48,7 +48,12 @@ const paths = {
 const navigation = [['home','home'], ['rooms','room'], ['location','pin'], ['guide','guide'], ['local','compass'], ['booking','calendar']];
 const facilitiesRoute = 'guide/facilities';
 const facilityAreas = new Map(applianceAreas.map((area) => [`${facilitiesRoute}/${area.id}`, area]));
-const facilityDevices = new Map(applianceItems.map((device) => [`${facilitiesRoute}/${device.area}/${device.id}`, device]));
+const facilityDeviceRoute = ({ area,id }) => `${facilitiesRoute}/${area}/${id}`;
+const heatingTabRoute = (device,tab,index) => `${facilityDeviceRoute(device)}${index ? `/${tab.id}` : ''}`;
+const facilityDevices = new Map(applianceItems.flatMap((device) => {
+  if (!device.heatingTabs) return [[facilityDeviceRoute(device), device]];
+  return device.heatingTabs.map((tab,index) => [heatingTabRoute(device,tab,index), device]);
+}));
 const sectionTargets = {
   'location/parking':'parking',
   'location/from-airport':'airport-arrivals',
@@ -63,8 +68,13 @@ const helpPanel = document.querySelector('#help-panel');
 const helpTrigger = document.querySelector('#help-trigger');
 const languagePicker = document.querySelector('#language');
 const photoById = new Map(photos.map((photo) => [photo.id, photo]));
-const deviceSlides = new Map(guides.flatMap(({ items }) => items).filter(({ visuals }) => visuals).map(({ id,area,photo,visuals }) =>
-  [id, !photo ? visuals : area ? [...visuals, photo] : [photo, ...visuals]]));
+const heatingGalleryId = (device,tab) => `${device.id}-${tab.id}`;
+const deviceSlides = new Map(guides.flatMap(({ items }) => items)
+  .flatMap((device) => device.heatingTabs
+    ? device.heatingTabs.map((tab) => ({ ...tab,id:heatingGalleryId(device,tab) }))
+    : [device])
+  .filter(({ visuals }) => visuals)
+  .map(({ id,area,photo,visuals }) => [id, !photo ? visuals : area ? [...visuals, photo] : [photo, ...visuals]]));
 const filters = ['all','bedroom','living','bath','exterior'];
 const formatNumber = (number) => String(number).padStart(2, '0');
 
@@ -452,27 +462,58 @@ function deviceIndex(items) {
   return `<nav class="device-index" aria-label="${t('deviceJump')}">${items.map(({ id,title }) => action('device-jump',`${localize(title)}${icon('down')}`,'',id)).join('')}</nav>`;
 }
 
+function facilityHeading({ area,title,model }) {
+  return `<header class="page-heading facility-heading">
+    ${link(`#${facilitiesRoute}/${area}`,`${icon('left')}${t('backToFacilities')}`,'facility-back')}
+    <h1>${localize(title)}</h1>
+    ${model ? `<p class="device-model">${model}</p>` : ''}
+  </header>`;
+}
+
+function facilityDiagram(slide) {
+  return `<figure class="facility-diagram">
+    ${deviceFrame(slide,0,true)}
+    <figcaption>${localize(slide.caption)}</figcaption>
+  </figure>`;
+}
+
+function facilityInstructions(device) {
+  return `<section class="facility-instructions" aria-labelledby="device-instructions">
+    <h2 id="device-instructions">${t(device.controls ? 'deviceStepsTitle' : 'deviceAccessTitle')}</h2>
+    ${deviceInstructions(device)}
+  </section>`;
+}
+
+function heatingDetail(device) {
+  const active = device.heatingTabs.find((tab,index) => heatingTabRoute(device,tab,index) === route);
+  const tabs = device.heatingTabs.map((tab,index) =>
+    `<a href="#${heatingTabRoute(device,tab,index)}" id="heating-tab-${tab.id}"${tab === active ? ' aria-current="page"' : ''}>${localize(tab.title)}</a>`).join('');
+  const galleryId = heatingGalleryId(device,active);
+  const [diagram] = deviceSlides.get(galleryId) ?? [];
+  return `${facilityHeading(device)}<div class="section content-section facility-detail">
+    <nav class="facility-tabs" aria-label="${localize(device.title)}">${tabs}</nav>
+    <section aria-labelledby="heating-tab-${active.id}"${diagram ? ` data-device-gallery="${galleryId}"` : ''}>
+      ${diagram ? `<div class="facility-heat-tools">
+        <p class="device-model">${active.model}</p>
+        ${external(active.manual,`<span>${t('deviceOfficialManual')}</span>${icon('forward')}`,'facility-heat-manual')}
+      </div>${facilityDiagram(diagram)}` : ''}
+      ${facilityInstructions(active)}
+    </section>
+  </div>`;
+}
+
 function applianceDetail(device) {
-  const { id,area,title,model,manuals = [] } = device;
+  if (device.heatingTabs) return heatingDetail(device);
+  const { id,manuals = [] } = device;
   const [primary, ...extra] = deviceSlides.get(id);
   const resources = extra.map((slide,index) => action('device-photo',
     `<span>${slide.kind ? localize(slide.caption) : t('deviceLocationPhoto')}</span>${icon('expand')}`,
     'facility-row', index + 1));
   resources.push(...manuals.map(([modelName,url]) => external(url,
     `<span>${t('deviceManual')} · ${modelName}</span>${icon('forward')}`, 'facility-row')));
-  return `<header class="page-heading facility-heading">
-    ${link(`#${facilitiesRoute}/${area}`,`${icon('left')}${t('backToFacilities')}`,'facility-back')}
-    <h1>${localize(title)}</h1>
-    ${model ? `<p class="device-model">${model}</p>` : ''}
-  </header><div class="section content-section facility-detail" data-device-gallery="${id}">
-    <figure class="facility-diagram">
-      ${deviceFrame(primary,0,true)}
-      <figcaption>${localize(primary.caption)}</figcaption>
-    </figure>
-    <section class="facility-instructions" aria-labelledby="device-instructions">
-      <h2 id="device-instructions">${device.controls ? t('deviceStepsTitle') : t('deviceAccessTitle')}</h2>
-      ${deviceInstructions(device)}
-    </section>
+  return `${facilityHeading(device)}<div class="section content-section facility-detail" data-device-gallery="${id}">
+    ${facilityDiagram(primary)}
+    ${facilityInstructions(device)}
     ${resources.length ? `<section class="facility-resources" aria-labelledby="device-resources"><h2 id="device-resources">${t('deviceResources')}</h2><div class="facility-rows">${resources.join('')}</div></section>` : ''}
   </div>`;
 }

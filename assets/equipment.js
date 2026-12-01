@@ -9,6 +9,13 @@ const laundryHours = [
   '洗衣设施开放时间为 09:00 至 21:00。',
   '洗衣設施開放時間為 09:00 至 21:00。',
 ];
+const hotWater = ['온수 / HOT WATER', [
+  '조절기에서 온수 표시를 확인한 뒤 수도를 온수 쪽으로 틀고 잠시 기다리세요. 사용 전에 물 온도를 확인하세요.',
+  'Check that hot water is enabled on the controller, then turn the tap to hot and wait briefly. Check the water temperature before use.',
+  '操作部の「온수」表示を確認し、蛇口をお湯側に開いて少し待ちます。使う前に湯温を確認してください。',
+  '确认控制器显示「온수」，将水龙头转至热水侧并稍等。使用前请先确认水温。',
+  '確認控制器顯示「온수」，將水龍頭轉至熱水側並稍等。使用前請先確認水溫。',
+]];
 
 export const applianceItems = [
   {
@@ -28,23 +35,36 @@ export const applianceItems = [
   },
   {
     id:'heating', area:'room', symbol:'floorHeat',
-    tileTitle:['난방·온수','Heating & hot water','暖房・給湯','地暖与热水','地暖與熱水'],
+    title:['난방·온수','Heating & hot water','暖房・給湯','地暖与热水','地暖與熱水'],
     tileHint:['전기장판 사용법 포함','Includes heated mat guide','電気マットの使い方も掲載','含电热垫使用指南','含電熱墊使用指南'],
-    visuals:[
-      official('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕']),
-      official('rinnai-r324','Rinnai R324',['4층 · 전원과 난방 조절','4F · Power and heating control','4階・電源と暖房調節','4 楼 · 电源与暖气调节','4 樓 · 電源與暖氣調節']),
-      guide('heating',['바닥난방·온수·전기장판 타이머','Floor heating, hot water and heated-mat timer','床暖房・お湯・電気マットのタイマー','地暖、热水与电热垫定时','地暖、熱水與電熱墊定時'])
-    ],
-    title:['바닥난방·온수·전기장판','Floor heating, hot water and heated mats','床暖房・お湯・電気マット','地暖、热水与电热垫','地暖、熱水與電熱墊'],
-    model:'Rinnai · 3F RC610-27KF / 4F R324-25MF',
-    manuals:[
-      ['RC610-27KF (3F)','https://ebook.rinnai.co.kr/ecatalogm.asp?Dir=386&eclang=ko'],
-      ['R324','https://old25.rinnai.co.kr/product/R324_eng.pdf'],
-    ],
-    controls:[
-      ['난방 / HEAT', ['바닥을 데울 때는 벽 조절기의 난방이나 온돌 표시를 확인하세요. 온도는 벽 조절기에서 조절하세요.', 'For floor heating, look for 난방 or 온돌 on the wall controller. Adjust the temperature at the wall controller.', '床を暖めるときは壁の操作部で「난방」または「온돌」を確認します。壁の操作部で温度を調節してください。', '使用地暖时，请在墙面控制器上查找「난방」或「온돌」。请在墙面控制器上调节温度。', '使用地暖時，請在壁面控制器上查看「난방」或「온돌」。請在壁面控制器上調節溫度。']],
-      ['온수 / HOT WATER', ['온수 표시를 확인하고 수도를 온수 쪽으로 열어 물이 따뜻해질 때까지 잠시 기다리세요. 사용 전 손에 닿지 않게 물 온도를 먼저 확인하세요.', 'Check that hot water is enabled, turn the tap to hot and wait briefly. Check the water temperature before washing or showering.', '温水表示を確認して蛇口をお湯側に開き、少し待ちます。洗面やシャワーの前に湯温を確認してください。', '确认热水功能已开启，将水龙头转至热水侧并稍等。洗手或淋浴前请先确认水温。', '確認熱水功能已開啟，將水龍頭轉至熱水側並稍等。洗手或淋浴前請先確認水溫。']],
-      ['타이머 / TIMER', ['전기장판을 쓸 때는 반드시 타이머를 설정하세요. 퇴실 전에는 전기장판과 객실 냉난방을 꺼 주세요.', 'Set a timer whenever you use the heated mat. Turn it and the room climate controls off before check-out.', '電気マットには必ずタイマーを設定し、退室時に電気マットと冷暖房の電源を切ってください。', '使用电热垫时请设置定时。退房前请关闭电热垫和冷暖设备。', '使用電熱墊時請設定定時。退房前請關閉電熱墊和冷暖設備。']],
+    heatingTabs:[
+      {
+        id:'3f', title:['3층','3F','3階','3 楼','3 樓'],
+        model:'Rinnai RC610-27KF',
+        manual:'https://ebook.rinnai.co.kr/ecatalogm.asp?Dir=386&eclang=ko',
+        visuals:[official('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕'])],
+        controls:[
+          ['난방 / HEATING', ['전원을 켜고 난방 버튼을 누르세요. 난방 온도는 + / − 버튼으로 맞추세요.', 'Turn on the controller and press 난방 (Heating). Use + / − to set the heating temperature.', '電源を入れ、「난방」（暖房）を押し、＋／−ボタンで温度を調節してください。', '打开电源，按下「난방」（暖气），再用 + / − 按钮调节温度。', '開啟電源，按下「난방」（暖氣），再用 + / − 按鈕調節溫度。']],
+          hotWater,
+        ],
+      },
+      {
+        id:'4f', title:['4층','4F','4階','4 楼','4 樓'],
+        model:'Rinnai R324-25MF',
+        manual:'https://old25.rinnai.co.kr/product/R324_eng.pdf',
+        visuals:[official('rinnai-r324','Rinnai R324',['4층 · 난방 다이얼과 온수 버튼','4F · Heating dial and hot-water button','4階・暖房ダイヤルと給湯ボタン','4 楼 · 暖气旋钮与热水按钮','4 樓 · 暖氣旋鈕與熱水按鈕'])],
+        controls:[
+          ['난방 / HEATING', ['전원을 켜고 난방 다이얼을 돌려 온도를 맞추세요.', 'Turn on the controller and rotate the 난방 (Heating) dial to set the temperature.', '電源を入れ、「난방」（暖房）のダイヤルを回して温度を調節してください。', '打开电源，转动「난방」（暖气）旋钮调节温度。', '開啟電源，轉動「난방」（暖氣）旋鈕調節溫度。']],
+          hotWater,
+        ],
+      },
+      {
+        id:'mat', title:['전기장판','Heated mat','電気マット','电热垫','電熱墊'],
+        controls:[
+          ['타이머 / TIMER', ['전기장판을 사용할 때는 반드시 타이머를 설정하세요.', 'Always set a timer when using the heated mat.', '電気マットを使うときは必ずタイマーを設定してください。', '使用电热垫时请务必设置定时。', '使用電熱墊時請務必設定定時。']],
+          ['전원 끄기 / POWER OFF', ['사용을 마치면 전기장판을 끄세요. 퇴실 전에는 객실 냉난방도 꺼 주세요.', 'Turn off the heated mat when finished. Turn off the room heating and air conditioning before checkout.', '使用後は電気マットの電源を切ってください。退室前に客室の冷暖房も切ってください。', '使用完毕后请关闭电热垫。退房前也请关闭客房的冷暖设备。', '使用完畢後請關閉電熱墊。退房前也請關閉客房的冷暖設備。']],
+        ],
+      },
     ],
   },
   {

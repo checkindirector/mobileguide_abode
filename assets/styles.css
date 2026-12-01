@@ -385,6 +385,11 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-row:focus-visible, .facility-tile:focus-visible, .facility-tabs a:focus-visible { outline-offset: -3px; }
 .facility-diagram .device-frame { width: 100%; }
 .facility-diagram figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.facility-heat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; margin: 8px 0; }
+.facility-heat-tools .device-model { margin-top: 0; }
+.facility-heat-manual { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 3px 8px; color: var(--journal-umber); font-size: 14px; font-weight: 600; }
+.facility-heat-manual span { text-decoration: underline; text-underline-offset: .23em; }
+.facility-heat-manual svg { width: 15px; height: 15px; }
 .facility-instructions { margin-top: 19px; }
 .facility-detail .device-steps { gap: 0; margin-top: 7px; }
 .facility-detail .device-steps li { padding: 9px 0; border-bottom: 1px solid var(--line); background: transparent; }
