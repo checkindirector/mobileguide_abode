@@ -34,7 +34,10 @@ export const applianceItems = [
     ],
     title:['바닥난방·온수·전기장판','Floor heating, hot water and heated mats','床暖房・お湯・電気マット','地暖、热水与电热垫','地暖、熱水與電熱墊'],
     model:'Rinnai · 3F RC610-27KF / 4F R324-25MF',
-    manuals:[['R324','https://old25.rinnai.co.kr/product/R324_eng.pdf']],
+    manuals:[
+      ['RC610-27KF (3F)','https://ebook.rinnai.co.kr/ecatalogm.asp?Dir=386&eclang=ko'],
+      ['R324','https://old25.rinnai.co.kr/product/R324_eng.pdf'],
+    ],
     controls:[
       ['난방 / HEAT', ['바닥을 데울 때는 벽 조절기의 난방이나 온돌 표시를 확인하세요. 온도는 벽 조절기에서 조절하세요.', 'For floor heating, look for 난방 or 온돌 on the wall controller. Adjust the temperature at the wall controller.', '床を暖めるときは壁の操作部で「난방」または「온돌」を確認します。壁の操作部で温度を調節してください。', '使用地暖时，请在墙面控制器上查找「난방」或「온돌」。请在墙面控制器上调节温度。', '使用地暖時，請在壁面控制器上查看「난방」或「온돌」。請在壁面控制器上調節溫度。']],
       ['온수 / HOT WATER', ['온수 표시를 확인하고 수도를 온수 쪽으로 열어 물이 따뜻해질 때까지 잠시 기다리세요. 사용 전 손에 닿지 않게 물 온도를 먼저 확인하세요.', 'Check that hot water is enabled, turn the tap to hot and wait briefly. Check the water temperature before washing or showering.', '温水表示を確認して蛇口をお湯側に開き、少し待ちます。洗面やシャワーの前に湯温を確認してください。', '确认热水功能已开启，将水龙头转至热水侧并稍等。洗手或淋浴前请先确认水温。', '確認熱水功能已開啟，將水龍頭轉至熱水側並稍等。洗手或淋浴前請先確認水溫。']],
