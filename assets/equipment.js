@@ -12,7 +12,8 @@ const laundryHours = [
 
 export const applianceItems = [
   {
-    id:'cooling', area:'room',
+    id:'cooling', area:'room', symbol:'airConditioner',
+    tileTitle:['에어컨','Air conditioning','エアコン','空调','冷氣'],
     visuals:[
       guide('ac-wall',['301호 벽면 조작부 · 전원과 온도','Room 301 wall control · Power and temperature','301号室の壁面操作部・電源と温度','301 号房墙面控制器 · 电源与温度','301 號房壁面控制器 · 電源與溫度']),
       guide('ac',['삼성 리모컨 DB98-32905B-00 · 전원, 모드, 온도','Samsung remote DB98-32905B-00 · Power, mode and temperature','Samsungリモコン DB98-32905B-00・電源、モード、温度','三星遥控器 DB98-32905B-00 · 电源、模式与温度','三星遙控器 DB98-32905B-00 · 電源、模式與溫度'])
@@ -26,7 +27,8 @@ export const applianceItems = [
     ],
   },
   {
-    id:'heating', area:'room',
+    id:'heating', area:'room', symbol:'floorHeat',
+    tileTitle:['난방·온수\n전기장판','Heating, hot water & heated mats','暖房・給湯・電気マット','地暖·热水·电热垫','地暖·熱水·電熱墊'],
     visuals:[
       official('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕']),
       official('rinnai-r324','Rinnai R324',['4층 · 전원과 난방 조절','4F · Power and heating control','4階・電源と暖房調節','4 楼 · 电源与暖气调节','4 樓 · 電源與暖氣調節']),
@@ -45,7 +47,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'projector', area:'room',
+    id:'projector', area:'room', symbol:'projector',
     visuals:[
       official('maxell','Maxell MP-JU4001',['전원 버튼과 본체 상태등','Remote power button and projector status light','電源ボタンと本体のランプ','遥控器电源键与机身状态灯','遙控器電源鍵與機身狀態燈'])
     ],
@@ -60,7 +62,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'speaker', area:'room',
+    id:'speaker', area:'room', symbol:'speaker',
     visuals:[
       guide('speaker',['스피커 상단 버튼 · 전원, 재생, 모드','Top of the speaker · Power, playback and mode','スピーカー上面・電源、再生、モード','音箱顶部按钮 · 电源、播放与模式','喇叭頂部按鈕 · 電源、播放與模式']),
       guide('speaker-volume',['밤 9시 이후에는 음량을 낮춰 주세요.','Keep the volume low after 9 PM.','21時以降は音量を控えめにしてください。','晚上 9 点后请调低音量。','晚上 9 點後請調低音量。'])
@@ -73,7 +75,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'hood', area:'kitchen',
+    id:'hood', area:'kitchen', symbol:'rangeHood',
     visuals:[
       guide('hood',['301호 주방 후드 · 조명, 풍량, 정지 버튼','Room 301 range hood · Light, fan speed and stop','301号室のレンジフード・照明、風量、停止ボタン','301 号房抽油烟机 · 照明、风速、停止按钮','301 號房抽油煙機 · 照明、風速、停止按鈕'])
     ],
@@ -88,7 +90,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'cooktop', area:'kitchen',
+    id:'cooktop', area:'kitchen', symbol:'cooktop',
     visuals:[
       official('induction','Haatz IH-232S',['전원과 오른쪽 인덕션 화력 + / −','Power and the induction heat controls (+ / −) on the right','電源と右側のIH火力調節（+ / −）','电源与右侧火力调节（+ / −）','電源與右側火力調節（+ / −）'])
     ],
@@ -102,7 +104,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'microwave', area:'kitchen',
+    id:'microwave', area:'kitchen', symbol:'microwave',
     visuals:[
       guide('microwave',['빠른 가열 · 10초 / 3분 / 정지·취소 / 시작·+30초','Quick heat · 10 sec / 3 min / Stop–Cancel / Start–+30 sec','すぐ温める · 10秒 / 3分 / 停止・取消 / スタート・+30秒','快速加热 · 10 秒 / 3 分钟 / 停止或取消 / 启动或加 30 秒','快速加熱 · 10 秒 / 3 分鐘 / 停止或取消 / 啟動或加 30 秒']),
       guide('microwave-modes',['추가 기능 · 출력조절 / 쾌속해동 / 즉석·냉동밥 / 자동요리 / 〈 〉','Cooking modes · Power level / Quick defrost / Ready or frozen rice / Auto cook / 〈 〉','追加機能 · 出力 / 急速解凍 / ご飯 / 自動調理 / 〈 〉','更多功能 · 功率 / 快速解冻 / 即食或冷冻米饭 / 自动烹调 / 〈 〉','更多功能 · 功率 / 快速解凍 / 即食或冷凍飯 / 自動烹調 / 〈 〉'])
@@ -117,7 +119,7 @@ export const applianceItems = [
     ],
   },
   {
-    id:'kettle', area:'kitchen',
+    id:'kettle', area:'kitchen', symbol:'kettle',
     visuals:[
       guide('kettle-switch',['손잡이 아래 전원 스위치를 아래로 누르세요.','Press down on the power switch below the handle.','持ち手の下にある電源スイッチを押し下げます。','向下按手柄下方的电源开关。','將手把下方的電源開關往下按。']),
       guide('kettle-fill',['물을 MAX 선 아래까지 채우세요.','Fill with water below the MAX line.','MAX線を超えないよう水を入れます。','加水至 MAX 线以下。','加水至 MAX 線以下。'])
@@ -130,7 +132,8 @@ export const applianceItems = [
     ],
   },
   {
-    id:'purifier-3f', area:'kitchen',
+    id:'purifier-3f', area:'kitchen', symbol:'waterDispenser',
+    tileTitle:['3층 냉온정수기','3F water dispenser','3階 温冷浄水器','3 楼冷热饮水机','3 樓冷熱飲水機'],
     visuals:[
       official('chungho','Chungho WP-30C9460BN',['앞면의 온도 선택과 취수 버튼','Front temperature and dispense buttons','前面の温度選択と注水ボタン','正面的温度选择与出水按钮','正面的溫度選擇與出水按鈕']),
       guide('purifier-3f',['물 온도 선택 → 컵을 놓고 취수','Choose water temperature → Place a cup and dispense','水温を選択 → コップを置いて注水','选择水温 → 放杯取水','選擇水溫 → 放杯取水'])
@@ -144,7 +147,8 @@ export const applianceItems = [
     ],
   },
   {
-    id:'purifier-4f', area:'kitchen',
+    id:'purifier-4f', area:'kitchen', symbol:'waterTap',
+    tileTitle:['4층 직수 정수기','4F filtered-water tap','4階 浄水専用蛇口','4 楼净水龙头','4 樓淨水龍頭'],
     visuals:[
       official('cuckoo','Cuckoo CP-AD011UGW',['수전 손잡이를 여는 방향','Which way to open the tap handle','蛇口のハンドルを開く方向','打开龙头手柄的方向','打開龍頭把手的方向']),
       guide('purifier-4f',['정수 전용 수전의 손잡이를 돌려 물을 받으세요.','Turn the handle on the dedicated filtered-water tap.','浄水専用の蛇口のハンドルを回します。','转动净水专用龙头的手柄取水。','轉動淨水專用龍頭的把手取水。'])
@@ -158,7 +162,8 @@ export const applianceItems = [
     ],
   },
   {
-    id:'towels', area:'supplies',
+    id:'towels', area:'supplies', symbol:'towels',
+    tileTitle:['수건·2층 게스트 박스','Towels & 2F guest box','タオル・2階ゲストボックス','毛巾·2 楼客用备品箱','毛巾·2 樓旅客備品箱'],
     visuals:[
       guide('guest-box',['엘리베이터로 2층에 올라가 복도의 게스트 박스를 이용하세요.','Take the elevator to floor 2 and find the guest box in the corridor.','エレベーターで2階へ。廊下にゲストボックスがあります。','坐电梯到二楼，在走廊找到客用备品箱。','搭電梯到二樓，在走廊找到旅客備品箱。'])
     ],

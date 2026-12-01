@@ -26,6 +26,17 @@ const paths = {
   car:'M5 17v3m14-3v3M3 12l2-6h14l2 6v5H3zm0 0h18M6 14h2m8 0h2',
   plane:'M21 5c0-1.5-1.5-2-2.5-1L13 9.5 5 8l-2 2 6 3.5-2 2H4l-1 1 4 2 2 3 1-1v-3l2-2 3.5 6 2-2-1.5-8L21 5Z',
   food:'M4 3v6c0 2 1 3 3 3s3-1 3-3V3m-3 0v18m12-18c-3 1-5 5-5 9h5m0-9v18',
+  airConditioner:'M3 5h18v10H3zM6 12h12m-9 5v3m6-3v3m3-12h.01',
+  floorHeat:'M4 15h16v5H4zM7 12V6m-2 2 2-2 2 2m3 4V4m-2 2 2-2 2 2m3 6V6m-2 2 2-2 2 2',
+  projector:'M3 7h18v10H3zM5 17v2m14-2v2M6 11h4m-4 3h4m7-5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+  speaker:'M6 3h12v18H6zM12 8h.01m0 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z',
+  rangeHood:'M9 3h6v7l5 4v3H4v-3l5-4zm-5 11h16m-13 5v2m5-2v2m5-2v2',
+  cooktop:'M3 3h18v18H3zM8 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 17h4m-2-2v4',
+  microwave:'M3 6h18v12H3zM6 9h9v6H6zm12 1h.01m0 4h.01',
+  kettle:'M7 10l-4-3H2l4 8c.8 2.8 2.8 4 6 4h3c2 0 3-1 3-3v-6h-1m-9-3h8m-4-3v3M7 10h10V7m1 3h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M8 21h10',
+  waterDispenser:'M6 3h12v18H6zM6 8h12m-8 0v3h4m-2 2c1 1 2 2 2 3a2 2 0 0 1-4 0c0-1 1-2 2-3z',
+  waterTap:'M3 12h10a3 3 0 0 0 3-3V7m-5-5h8m-4 0v3m5 7v2m0 2c1 1 2 2 2 3a2 2 0 0 1-4 0c0-1 1-2 2-3zM4 12v4h8v-4',
+  towels:'M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3H5zm0 5h14v7H7a2 2 0 0 1-2-2zm4 3h10',
   down:'m6 9 6 6 6-6', left:'m15 6-6 6 6 6', right:'m9 6 6 6-6 6',
   forward:'M4 12h15m-6-6 6 6-6 6',
   close:'m6 6 12 12M18 6 6 18', copy:'M8 8h12v12H8zM16 4H4v12',
@@ -36,13 +47,13 @@ const paths = {
 
 const navigation = [['home','home'], ['rooms','room'], ['location','pin'], ['guide','guide'], ['local','compass'], ['booking','calendar']];
 const facilitiesRoute = 'guide/facilities';
+const facilityAreas = new Map(applianceAreas.map((area) => [`${facilitiesRoute}/${area.id}`, area]));
 const facilityDevices = new Map(applianceItems.map((device) => [`${facilitiesRoute}/${device.area}/${device.id}`, device]));
 const sectionTargets = {
   'location/parking':'parking',
   'location/from-airport':'airport-arrivals',
   'guide/check-in/arrival':'check-in-steps',
   'guide/check-in/checkout':'check-out-steps',
-  ...Object.fromEntries(applianceAreas.map(({ id }) => [`${facilitiesRoute}/${id}`, `facility-${id}`])),
 };
 const extraRoutes = ['location/airport', ...Object.keys(sectionTargets), 'local/food', 'local/tours'];
 const main = document.querySelector('#main');
@@ -469,16 +480,18 @@ function applianceDetail(device) {
 function appliancePage(guide) {
   const device = facilityDevices.get(route);
   if (device) return applianceDetail(device);
-  const shortcuts = applianceAreas.map(({ id,title }) => link(`#${facilitiesRoute}/${id}`,localize(title))).join('');
-  const groups = applianceAreas.map(({ id,icon:symbol,title }) => {
-    const items = guide.items.filter(({ area }) => area === id);
-    return `<section class="facility-group" id="facility-${id}" aria-labelledby="facility-${id}-title" tabindex="-1">
-      <h2 id="facility-${id}-title">${icon(symbol)}${localize(title)}</h2>
-      <ul class="facility-rows" role="list">${items.map((item) => `<li><a class="facility-row" id="facility-link-${item.id}" href="#${facilitiesRoute}/${id}/${item.id}"><span>${localize(item.title)}</span>${icon('right')}</a></li>`).join('')}</ul>
-    </section>`;
+  const active = (facilityAreas.get(route) ?? applianceAreas[0]).id;
+  const tabs = [...facilityAreas].map(([href,{ id,title }]) =>
+    `<a href="#${href}" id="facility-tab-${id}"${active === id ? ' aria-current="page"' : ''}>${localize(title)}</a>`).join('');
+  const tiles = guide.items.filter(({ area }) => area === active).map(({ id,symbol,title,tileTitle }) => {
+    return `<li><a class="facility-tile" id="facility-link-${id}" href="#${facilitiesRoute}/${active}/${id}">
+      <span class="facility-tile-symbol">${icon(symbol)}</span><span class="facility-tile-arrow">${icon('right')}</span>
+      <span class="facility-tile-title">${localize(tileTitle ?? title)}</span>
+    </a></li>`;
   }).join('');
   return `${pageHeading('APPLIANCE GUIDE',localize(guide.title))}<div class="section content-section facility-list">
-    <nav class="facility-shortcuts" aria-label="${t('facilityCategories')}">${shortcuts}</nav>${groups}
+    <nav class="facility-tabs" aria-label="${t('facilityCategories')}">${tabs}</nav>
+    <section aria-labelledby="facility-tab-${active}"><ul class="facility-tiles" role="list">${tiles}</ul></section>
   </div>`;
 }
 
@@ -571,7 +584,7 @@ function getRoute() {
   const fragment = location.hash.slice(1);
   if (fragment === 'guide/parking') return 'location/parking';
   if (extraRoutes.includes(fragment) || navigation.some(([name]) => name === fragment) || guides.some(({ id }) => `guide/${id}` === fragment)) return fragment;
-  if (facilityDevices.has(fragment)) return fragment;
+  if (facilityAreas.has(fragment) || facilityDevices.has(fragment)) return fragment;
   return 'home';
 }
 
@@ -644,12 +657,16 @@ function render({ resetScroll = false, focus = false } = {}) {
   const search = document.querySelector('#place-query');
   if (search) search.value = placeQuery;
   main.classList.toggle('internal', key !== 'home');
-  const returnDevice = route === facilitiesRoute && facilityDevices.get(before);
-  const target = document.getElementById(sectionTargets[route] ?? (returnDevice ? `facility-link-${returnDevice.id}` : ''));
+  const target = sectionTargets[route] ? document.getElementById(sectionTargets[route]) : null;
   if (target) jumpToSection(target,focus);
   else {
     if (resetScroll) window.scrollTo({ top:0, behavior:'instant' });
-    if (focus) main.focus({ preventScroll:true });
+    if (focus) {
+      const returnDevice = facilityDevices.get(before);
+      const returnTile = returnDevice ? document.getElementById(`facility-link-${returnDevice.id}`) : null;
+      const activeArea = main.querySelector('.facility-tabs [aria-current="page"]');
+      (returnTile ?? activeArea ?? main).focus({ preventScroll:true });
+    }
   }
   updateTopbar();
 }
