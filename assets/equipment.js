@@ -59,7 +59,7 @@ export const applianceItems = [
         ],
       },
       {
-        id:'mat', title:['전기장판','Heated mat','電気マット','电热垫','電熱墊'],
+        id:'mat', symbol:'heatedMat', title:['전기장판','Heated mat','電気マット','电热垫','電熱墊'],
         controls:[
           ['타이머 / TIMER', ['전기장판을 사용할 때는 반드시 타이머를 설정하세요.', 'Always set a timer when using the heated mat.', '電気マットを使うときは必ずタイマーを設定してください。', '使用电热垫时请务必设置定时。', '使用電熱墊時請務必設定定時。']],
           ['전원 끄기 / POWER OFF', ['사용을 마치면 전기장판을 끄세요. 퇴실 전에는 객실 냉난방도 꺼 주세요.', 'Turn off the heated mat when finished. Turn off the room heating and air conditioning before checkout.', '使用後は電気マットの電源を切ってください。退室前に客室の冷暖房も切ってください。', '使用完毕后请关闭电热垫。退房前也请关闭客房的冷暖设备。', '使用完畢後請關閉電熱墊。退房前也請關閉客房的冷暖設備。']],
@@ -196,7 +196,7 @@ export const applianceItems = [
 
 export const laundryItems = [
   {
-    id:'washer-2f', title:['2층 복도 세탁기','2F corridor washer','2階廊下の洗濯機','2 楼走廊洗衣机','2 樓走廊洗衣機'],
+    id:'washer-2f', symbol:'laundry', title:['2층 복도 세탁기','2F corridor washer','2階廊下の洗濯機','2 楼走廊洗衣机','2 樓走廊洗衣機'],
     visuals:[
       official('samsung-washer','Samsung WF40F09M0Y',['전원 → 표준세탁 → 동작/일시정지','Power → Normal wash → Start / Pause','電源 → 標準洗濯 → スタート／一時停止','电源 → 标准洗涤 → 启动／暂停','電源 → 標準洗滌 → 啟動／暫停']),
       official('samsung-detergent','Samsung WF40F09M0Y',['세탁용 세제를 넣는 서랍','Where to add laundry detergent','洗剤を入れる引き出し','放洗涤剂的抽屉','放洗劑的抽屜'])
@@ -210,7 +210,7 @@ export const laundryItems = [
     note:laundryHours,
   },
   {
-    id:'dryer-2f', title:['2층 복도 건조기','2F corridor dryer','2階廊下の乾燥機','2 楼走廊烘干机','2 樓走廊烘衣機'],
+    id:'dryer-2f', symbol:'dryer', title:['2층 복도 건조기','2F corridor dryer','2階廊下の乾燥機','2 楼走廊烘干机','2 樓走廊烘衣機'],
     visuals:[
       official('samsung-dryer','Samsung DV90TA040KE',['코스 다이얼에서 표준건조 선택','Select 표준건조 (Normal Dry) on the dial','ダイヤルで「표준건조」標準乾燥を選びます。','用旋钮选择「표준건조」标准烘干','用旋鈕選擇「표준건조」標準烘乾']),
       official('samsung-dryer-controls','Samsung DV90TA040KE',['전원과 동작/일시정지 버튼','Power and Start / Pause buttons','電源とスタート／一時停止ボタン','电源与启动／暂停按钮','電源與啟動／暫停按鈕'])
@@ -223,7 +223,7 @@ export const laundryItems = [
     note:laundryHours,
   },
   {
-    id:'washer-dryer', title:['3·4층 세탁·건조 겸용','3F and 4F washer-dryer','3・4階の洗濯乾燥機','3、4 楼洗烘一体机','3、4 樓洗脫烘一體機'],
+    id:'washer-dryer', symbol:'laundry', title:['3·4층 세탁·건조 겸용','3F and 4F washer-dryer','3・4階の洗濯乾燥機','3、4 楼洗烘一体机','3、4 樓洗脫烘一體機'],
     visuals:[
       official('lg','LG FY9WTB',['코스 다이얼과 전원·시작 버튼','Cycle dial, Power and Start buttons','コースダイヤルと電源・スタートボタン','程序旋钮、电源与启动键','行程旋鈕、電源與啟動鍵'])
     ],

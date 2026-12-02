@@ -28,7 +28,9 @@ const paths = {
   food:'M4 3v6c0 2 1 3 3 3s3-1 3-3V3m-3 0v18m12-18c-3 1-5 5-5 9h5m0-9v18',
   airConditioner:'M3 5h18v10H3zM6 12h12m-9 5v3m6-3v3m3-12h.01',
   floorHeat:'M4 15h16v5H4zM7 12V6m-2 2 2-2 2 2m3 4V4m-2 2 2-2 2 2m3 6V6m-2 2 2-2 2 2',
-  projector:'M3 7h18v10H3zM5 17v2m14-2v2M6 11h4m-4 3h4m7-5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+  projector:'M4 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM5 17v2m9-2v2M5 10.5h2m-2 3h2m5-4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM19 10l3-2m-3 4h3m-3 2 3 2',
+  heatedMat:'M4 10h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM5 15h12m-9-7V4m3 4V3m3 5V4m6 12h2v4',
+  dryer:'M4 3h16v18H4zM4 7h16m-4-2h.01M8 14a4 4 0 1 1 8 0 4 4 0 0 1-8 0zm1.5 0c1.5-2 3.5 2 5 0',
   speaker:'M6 3h12v18H6zM12 8h.01m0 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z',
   rangeHood:'M9 3h6v7l5 4v3H4v-3l5-4zm-5 11h16m-13 5v2m5-2v2m5-2v2',
   cooktop:'M3 3h18v18H3zM8 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 17h4m-2-2v4',
@@ -95,6 +97,7 @@ let toastTimeout;
 const t = (key) => label(key, language);
 const localize = (value) => translate(value, language);
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const deviceSymbol = (name) => `<span class="device-symbol">${icon(name)}</span>`;
 const imagePath = (id) => `assets/images/${id}.webp`;
 const caption = (id) => localize(photoById.get(id).caption);
 const image = (id, className = '', alt = caption(id)) => `<img class="${className}" src="${imagePath(id)}" alt="${alt}" loading="lazy" decoding="async">`;
@@ -425,10 +428,10 @@ function deviceInstructions({ controls,text,note }) {
 }
 
 function deviceArticle(device) {
-  const { id,title,model } = device;
+  const { id,title,model,symbol } = device;
   const heading = localize(title);
   return `<article class="information guide-detail device-detail">
-    <h2 id="device-${id}" tabindex="-1">${heading}</h2>
+    <h2 class="device-title" id="device-${id}" tabindex="-1">${deviceSymbol(symbol)}<span>${heading}</span></h2>
     ${model ? `<p class="device-model">${model}</p>` : ''}
     ${deviceCarousel(id,heading)}
     ${deviceInstructions(device)}
@@ -465,10 +468,10 @@ function deviceIndex(items) {
   return `<nav class="device-index" aria-label="${t('deviceJump')}">${items.map(({ id,title }) => action('device-jump',`${localize(title)}${icon('down')}`,'',id)).join('')}</nav>`;
 }
 
-function facilityHeading({ area,title,model }) {
+function facilityHeading({ area,title,model,symbol }) {
   return `<header class="page-heading facility-heading">
     ${link(`#${facilitiesRoute}/${area}`,`${icon('left')}${t('backToFacilities')}`,'facility-back')}
-    <h1>${localize(title)}</h1>
+    <h1 class="device-title">${deviceSymbol(symbol)}<span>${localize(title)}</span></h1>
     ${model ? `<p class="device-model">${model}</p>` : ''}
   </header>`;
 }
@@ -485,7 +488,7 @@ function heatingDetail(device) {
     const id = heatingSectionId(section);
     const title = localize(section.title);
     return `<section class="facility-heat-section" aria-labelledby="${id}">
-      <h2 id="${id}" tabindex="-1">${title}</h2>
+      <h2 class="device-title" id="${id}" tabindex="-1">${deviceSymbol(section.symbol ?? device.symbol)}<span>${title}</span></h2>
       ${section.manual ? `<div class="facility-heat-tools">
         <p class="device-model">${section.model}</p>
         ${external(section.manual,`<span>${t('deviceOfficialManual')}</span>${icon('forward')}`,'facility-heat-manual')}
@@ -516,7 +519,7 @@ function appliancePage(guide) {
     `<a href="#${href}" id="facility-tab-${id}"${active === id ? ' aria-current="page"' : ''}>${localize(title)}</a>`).join('');
   const tiles = guide.items.filter(({ area }) => area === active).map(({ id,symbol,title,tileTitle,tileHint }) => {
     return `<li><a class="facility-tile" id="facility-link-${id}" href="#${facilitiesRoute}/${active}/${id}">
-      <span class="facility-tile-symbol">${icon(symbol)}</span><span class="facility-tile-arrow">${icon('right')}</span>
+      ${deviceSymbol(symbol)}
       <span class="facility-tile-copy"><span class="facility-tile-title">${localize(tileTitle ?? title)}</span>${tileHint ? `<span class="facility-tile-hint">${localize(tileHint)}</span>` : ''}</span>
     </a></li>`;
   }).join('');

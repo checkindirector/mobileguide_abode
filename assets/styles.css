@@ -369,12 +369,12 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-tabs [aria-current="page"] { border-bottom-color: var(--journal-umber); color: var(--ink); background: var(--sand); }
 .facility-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 17px 0 0; padding: 0; list-style: none; }
 .facility-tiles > :only-child { grid-column: 1 / -1; }
-.facility-tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 9px 4px; height: 100%; min-height: 98px; padding: 11px 12px; border: 1px solid var(--line); background: #FFFDF8; }
-.facility-tile-symbol { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--journal-umber); background: var(--sand); }
-.facility-tile-symbol svg { width: 21px; height: 21px; }
-.facility-tile-arrow { align-self: center; color: var(--journal-umber); }
-.facility-tile-arrow svg { width: 15px; height: 15px; }
-.facility-tile-copy { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.facility-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 7px; height: 100%; min-height: 84px; padding: 10px clamp(8px, 2.6vw, 12px); border: 1px solid var(--line); background: #FFFDF8; }
+.device-title { display: flex; align-items: center; gap: 10px; }
+.device-symbol { display: grid; place-items: center; flex: none; width: var(--device-symbol-size, 40px); height: var(--device-symbol-size, 40px); border-radius: 50%; color: var(--journal-umber); background: var(--sand); }
+.device-symbol svg { width: var(--device-icon-size, 26px); height: var(--device-icon-size, 26px); }
+.facility-tile .device-symbol { --device-symbol-size: 30px; --device-icon-size: 23px; }
+.facility-tile-copy { overflow-wrap: anywhere; }
 .facility-tile-title { display: block; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.33; }
 .facility-tile-hint { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .facility-detail h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
@@ -387,6 +387,7 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(28px
 .facility-detail .device-carousel:not([data-device-carousel]) figcaption { min-height: 0; }
 .facility-heat-section + .facility-heat-section { margin-top: 28px; }
 .facility-heat-section > h2 { padding: 10px 12px; background: var(--sand); font-size: 22px; scroll-margin-top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 12px); }
+.facility-heat-section .device-symbol { --device-symbol-size: 26px; --device-icon-size: 23px; }
 .facility-heat-section .facility-instructions { margin-top: 12px; }
 .facility-heat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; margin: 4px 0; }
 .facility-heat-tools .device-model { margin-top: 0; }
