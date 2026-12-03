@@ -1,5 +1,7 @@
 const guide = (id,caption) => ({ id:`device-${id}`, kind:'deviceGuide', caption });
-const official = (id,source,caption) => ({ id:`device-official-${id}`, kind:'diagram', source, caption });
+const annotated = (id,source,caption) => ({ id:`device-official-${id}`, kind:'deviceGuide', source, caption });
+const manualArt = (id,source,caption) => ({ id:`device-manual-${id}`, kind:'deviceManualExcerpt', source, caption });
+const productArt = (id,source,caption) => ({ id:`device-reference-${id}`, kind:'deviceProductReference', source, caption });
 
 const power = '⏻';
 const laundryHours = [
@@ -23,7 +25,8 @@ export const applianceItems = [
     tileTitle:['에어컨','Air conditioning','エアコン','空调','冷氣'],
     visuals:[
       guide('ac-wall',['301호 벽면 조작부 · 전원과 온도','Room 301 wall control · Power and temperature','301号室の壁面操作部・電源と温度','301 号房墙面控制器 · 电源与温度','301 號房壁面控制器 · 電源與溫度']),
-      guide('ac',['삼성 리모컨 DB98-32905B-00 · 전원, 모드, 온도','Samsung remote DB98-32905B-00 · Power, mode and temperature','Samsungリモコン DB98-32905B-00・電源、モード、温度','三星遥控器 DB98-32905B-00 · 电源、模式与温度','三星遙控器 DB98-32905B-00 · 電源、模式與溫度'])
+      guide('ac',['삼성 리모컨 DB98-32905B-00 · 전원, 모드, 온도','Samsung remote DB98-32905B-00 · Power, mode and temperature','Samsungリモコン DB98-32905B-00・電源、モード、温度','三星遥控器 DB98-32905B-00 · 电源、模式与温度','三星遙控器 DB98-32905B-00 · 電源、模式與溫度']),
+      productArt('ac','Samsung DB98-32905B-00',['무선 리모컨 전체 버튼','Wireless remote layout','ワイヤレスリモコンの全体','无线遥控器按键布局','無線遙控器按鍵配置']),
     ],
     title:['객실 에어컨','Room air conditioning','客室のエアコン','客房空调','客房冷氣'],
     photo:{ id:'guide-abode-room-controls', marks:[[6,44]], caption:['301호 실제 사진 · 거울 왼쪽 벽의 삼성 조작부','Room 301 · Samsung wall control to the left of the mirror','301号室の実物写真・鏡の左側のSamsung操作部','301 号房实拍 · 镜子左侧的三星墙面控制器','301 號房實拍 · 鏡子左側的三星壁面控制器'] },
@@ -42,7 +45,11 @@ export const applianceItems = [
         id:'3f', title:['3층','3F','3階','3 楼','3 樓'],
         model:'Rinnai RC610-27KF',
         manual:'https://ebook.rinnai.co.kr/ecatalogm.asp?Dir=386&eclang=ko',
-        visuals:[official('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕'])],
+        visuals:[
+          annotated('rinnai-rc610','Rinnai RC610',['3층 · 난방과 온수 버튼','3F · Heating and hot-water buttons','3階・暖房と給湯ボタン','3 楼 · 暖气与热水按钮','3 樓 · 暖氣與熱水按鈕']),
+          manualArt('rinnai-rc610','Rinnai RC610',['조절기의 버튼 이름과 위치','Controller buttons and labels','操作部のボタン名称と位置','控制器按钮名称和位置','控制器按鈕名稱與位置']),
+          manualArt('rinnai-rc610-heat','Rinnai RC610',['난방을 켜고 온도 조절하기','Starting heating and adjusting the temperature','暖房の開始と温度調節','开启暖气并调节温度','開啟暖氣並調節溫度']),
+        ],
         controls:[
           ['난방 / HEATING', ['전원을 켜고 난방 버튼을 누르세요. 난방 온도는 + / − 버튼으로 맞추세요.', 'Turn on the controller and press 난방 (Heating). Use + / − to set the heating temperature.', '電源を入れ、「난방」（暖房）を押し、＋／−ボタンで温度を調節してください。', '打开电源，按下「난방」（暖气），再用 + / − 按钮调节温度。', '開啟電源，按下「난방」（暖氣），再用 + / − 按鈕調節溫度。']],
           hotWater,
@@ -52,7 +59,10 @@ export const applianceItems = [
         id:'4f', title:['4층','4F','4階','4 楼','4 樓'],
         model:'Rinnai R324-25MF',
         manual:'https://old25.rinnai.co.kr/product/R324_eng.pdf',
-        visuals:[official('rinnai-r324','Rinnai R324',['4층 · 난방 다이얼과 온수 버튼','4F · Heating dial and hot-water button','4階・暖房ダイヤルと給湯ボタン','4 楼 · 暖气旋钮与热水按钮','4 樓 · 暖氣旋鈕與熱水按鈕'])],
+        visuals:[
+          annotated('rinnai-r324','Rinnai R324',['4층 · 난방 다이얼과 온수 버튼','4F · Heating dial and hot-water button','4階・暖房ダイヤルと給湯ボタン','4 楼 · 暖气旋钮与热水按钮','4 樓 · 暖氣旋鈕與熱水按鈕']),
+          manualArt('rinnai-r324','Rinnai R324',['전원과 난방 조절부','Power and heating controls','電源と暖房操作部','电源和暖气控制区','電源與暖氣控制區']),
+        ],
         controls:[
           ['난방 / HEATING', ['전원을 켜고 난방 다이얼을 돌려 온도를 맞추세요.', 'Turn on the controller and rotate the 난방 (Heating) dial to set the temperature.', '電源を入れ、「난방」（暖房）のダイヤルを回して温度を調節してください。', '打开电源，转动「난방」（暖气）旋钮调节温度。', '開啟電源，轉動「난방」（暖氣）旋鈕調節溫度。']],
           hotWater,
@@ -70,7 +80,8 @@ export const applianceItems = [
   {
     id:'projector', area:'room', symbol:'projector',
     visuals:[
-      official('maxell','Maxell MP-JU4001',['전원 버튼과 본체 상태등','Remote power button and projector status light','電源ボタンと本体のランプ','遥控器电源键与机身状态灯','遙控器電源鍵與機身狀態燈'])
+      annotated('maxell','Maxell MP-JU4001',['전원 버튼과 본체 상태등','Remote power button and projector status light','電源ボタンと本体のランプ','遥控器电源键与机身状态灯','遙控器電源鍵與機身狀態燈']),
+      manualArt('maxell','Maxell MP-JU4001J',['본체와 리모컨의 전원 위치','Power controls on the unit and remote','本体とリモコンの電源の位置','主机和遥控器电源的位置','主機與遙控器電源的位置']),
     ],
     title:['4층 빔프로젝터','4F projector','4階のプロジェクター','4 楼投影仪','4 樓投影機'],
     model:'Maxell MP-JU4001',
@@ -86,7 +97,7 @@ export const applianceItems = [
     id:'speaker', area:'room', symbol:'speaker',
     visuals:[
       guide('speaker',['스피커 상단 버튼 · 전원, 재생, 모드','Top of the speaker · Power, playback and mode','スピーカー上面・電源、再生、モード','音箱顶部按钮 · 电源、播放与模式','喇叭頂部按鈕 · 電源、播放與模式']),
-      guide('speaker-volume',['밤 9시 이후에는 음량을 낮춰 주세요.','Keep the volume low after 9 PM.','21時以降は音量を控えめにしてください。','晚上 9 点后请调低音量。','晚上 9 點後請調低音量。'])
+      productArt('britz','Britz BZ-HMR',['상단 버튼 확대','Close-up of the top buttons','上面ボタンの拡大','顶部按键特写','頂部按鍵特寫']),
     ],
     title:['블루투스 스피커','Bluetooth speaker','Bluetoothスピーカー','蓝牙音箱','藍牙喇叭'],
     model:'Britz BZ-HMR',
@@ -98,11 +109,12 @@ export const applianceItems = [
   {
     id:'hood', area:'kitchen', symbol:'rangeHood',
     visuals:[
-      guide('hood',['301호 주방 후드 · 조명, 풍량, 정지 버튼','Room 301 range hood · Light, fan speed and stop','301号室のレンジフード・照明、風量、停止ボタン','301 号房抽油烟机 · 照明、风速、停止按钮','301 號房抽油煙機 · 照明、風速、停止按鈕'])
+      guide('hood',['301호 주방 후드 · 조명, 풍량, 정지 버튼','Room 301 range hood · Light, fan speed and stop','301号室のレンジフード・照明、風量、停止ボタン','301 号房抽油烟机 · 照明、风速、停止按钮','301 號房抽油煙機 · 照明、風速、停止按鈕']),
+      manualArt('hood','Haatz SIH-30S / IDS-30S',['터치 패널과 조명·풍량·정지 기호','Touch panel and light, speed and stop symbols','タッチパネルと照明・風量・停止の記号','触控面板和照明、风速、停止图标','觸控面板和照明、風速、停止圖示']),
     ],
     title:['주방 후드','Range hood','レンジフード','抽油烟机','抽油煙機'],
     model:'Haatz SIH-30S',
-    manuals:[['SIH-30S','https://manuall.kr/haatz-sih-30s-cooker-hood/?page=2']],
+    manuals:[['SIH-30S / IDS-30S','https://haatzmall.com/board/view.php?bdId=guide&sno=47']],
     photo:{ id:'guide-laundry', marks:[[29,27]], caption:['301호 실제 사진 · 인덕션 위 스테인리스 후드','Room 301 · Stainless-steel hood above the cooktop','301号室の実物写真・IHの上にあるステンレス製フード','301 号房实拍 · 电磁炉上方的不锈钢油烟机','301 號房實拍 · 電磁爐上方的不鏽鋼抽油煙機'] },
     controls:[
       ['풍량 / FAN SPEED', ['조리 전에 팬 모양을 눌러 풍량을 1~3단으로 조절하세요.', 'Tap the fan symbol to choose speed 1–3 before cooking.', '調理前にファンマークを押し、風量を1〜3から選びます。', '烹饪前，按风扇图标选择 1 至 3 档。', '烹調前，按風扇圖示選擇 1 至 3 檔。']],
@@ -113,7 +125,8 @@ export const applianceItems = [
   {
     id:'cooktop', area:'kitchen', symbol:'cooktop',
     visuals:[
-      official('induction','Haatz IH-232S',['전원과 오른쪽 인덕션 화력 + / −','Power and the induction heat controls (+ / −) on the right','電源と右側のIH火力調節（+ / −）','电源与右侧火力调节（+ / −）','電源與右側火力調節（+ / −）'])
+      annotated('induction','Haatz IH-232S',['전원과 오른쪽 인덕션 화력 + / −','Power and the induction heat controls (+ / −) on the right','電源と右側のIH火力調節（+ / −）','电源与右侧火力调节（+ / −）','電源與右側火力調節（+ / −）']),
+      manualArt('induction','Haatz IH-232S',['조작 패널 전체 배치','Full touch-panel layout','操作パネル全体','完整触控面板布局','完整觸控面板配置']),
     ],
     title:['인덕션','Induction cooktop','IH調理器','电磁炉','電磁爐'],
     model:'Haatz IH-232S',
@@ -128,7 +141,8 @@ export const applianceItems = [
     id:'microwave', area:'kitchen', symbol:'microwave',
     visuals:[
       guide('microwave',['빠른 가열 · 10초 / 3분 / 정지·취소 / 시작·+30초','Quick heat · 10 sec / 3 min / Stop–Cancel / Start–+30 sec','すぐ温める · 10秒 / 3分 / 停止・取消 / スタート・+30秒','快速加热 · 10 秒 / 3 分钟 / 停止或取消 / 启动或加 30 秒','快速加熱 · 10 秒 / 3 分鐘 / 停止或取消 / 啟動或加 30 秒']),
-      guide('microwave-modes',['추가 기능 · 출력조절 / 쾌속해동 / 즉석·냉동밥 / 자동요리 / 〈 〉','Cooking modes · Power level / Quick defrost / Ready or frozen rice / Auto cook / 〈 〉','追加機能 · 出力 / 急速解凍 / ご飯 / 自動調理 / 〈 〉','更多功能 · 功率 / 快速解冻 / 即食或冷冻米饭 / 自动烹调 / 〈 〉','更多功能 · 功率 / 快速解凍 / 即食或冷凍飯 / 自動烹調 / 〈 〉'])
+      guide('microwave-modes',['추가 기능 · 출력조절 / 쾌속해동 / 즉석·냉동밥 / 자동요리 / 〈 〉','Cooking modes · Power level / Quick defrost / Ready or frozen rice / Auto cook / 〈 〉','追加機能 · 出力 / 急速解凍 / ご飯 / 自動調理 / 〈 〉','更多功能 · 功率 / 快速解冻 / 即食或冷冻米饭 / 自动烹调 / 〈 〉','更多功能 · 功率 / 快速解凍 / 即食或冷凍飯 / 自動烹調 / 〈 〉']),
+      productArt('cuchen','Cuchen CMW-VN250W',['제품 안내의 즉석·냉동밥 버튼 순서','Product guide for ready or frozen rice','製品案内のご飯加熱手順','产品资料中的米饭加热步骤','產品資料中的米飯加熱步驟']),
     ],
     title:['전자레인지','Microwave','電子レンジ','微波炉','微波爐'],
     model:'Cuchen CMW-VN250W',
@@ -143,7 +157,8 @@ export const applianceItems = [
     id:'kettle', area:'kitchen', symbol:'kettle',
     visuals:[
       guide('kettle-switch',['손잡이 아래 전원 스위치를 아래로 누르세요.','Press down on the power switch below the handle.','持ち手の下にある電源スイッチを押し下げます。','向下按手柄下方的电源开关。','將手把下方的電源開關往下按。']),
-      guide('kettle-fill',['물을 MAX 선 아래까지 채우세요.','Fill with water below the MAX line.','MAX線を超えないよう水を入れます。','加水至 MAX 线以下。','加水至 MAX 線以下。'])
+      guide('kettle-fill',['물을 MAX 선 아래까지 채우세요.','Fill with water below the MAX line.','MAX線を超えないよう水を入れます。','加水至 MAX 线以下。','加水至 MAX 線以下。']),
+      productArt('olly','OLLY OLK05',['제조사 제품 안내의 스위치 방향','Switch direction in the maker’s product guide','メーカー製品案内のスイッチ操作方向','厂商产品指南的开关方向','廠商產品指南的開關方向']),
     ],
     title:['전기포트','Electric kettle','電気ケトル','电热水壶','電熱水壺'],
     model:'OLLY OLK05B / OLK05W',
@@ -156,8 +171,8 @@ export const applianceItems = [
     id:'purifier-3f', area:'kitchen', symbol:'waterDispenser',
     tileTitle:['3층 냉온정수기','3F water dispenser','3階 温冷浄水器','3 楼冷热饮水机','3 樓冷熱飲水機'],
     visuals:[
-      official('chungho','Chungho WP-30C9460BN',['앞면의 온도 선택과 취수 버튼','Front temperature and dispense buttons','前面の温度選択と注水ボタン','正面的温度选择与出水按钮','正面的溫度選擇與出水按鈕']),
-      guide('purifier-3f',['물 온도 선택 → 컵을 놓고 취수','Choose water temperature → Place a cup and dispense','水温を選択 → コップを置いて注水','选择水温 → 放杯取水','選擇水溫 → 放杯取水'])
+      annotated('chungho','Chungho WP-30C9460BN',['앞면의 온도 선택과 취수 버튼','Front temperature and dispense buttons','前面の温度選択と注水ボタン','正面的温度选择与出水按钮','正面的溫度選擇與出水按鈕']),
+      manualArt('chungho','Chungho WP-30C9460BN',['앞면과 상단의 조작부','Front and top controls','前面と上面の操作部','前面和顶部控制区','前面與頂部控制區']),
     ],
     title:['3층 냉온정수기','3F hot and cold water dispenser','3階の温冷浄水器','3 楼冷热饮水机','3 樓冷熱飲水機'],
     model:'Chungho WP-30C9460BN',
@@ -171,8 +186,8 @@ export const applianceItems = [
     id:'purifier-4f', area:'kitchen', symbol:'waterTap',
     tileTitle:['4층 직수 정수기','4F filtered-water tap','4階 浄水専用蛇口','4 楼净水龙头','4 樓淨水龍頭'],
     visuals:[
-      official('cuckoo','Cuckoo CP-AD011UGW',['수전 손잡이를 여는 방향','Which way to open the tap handle','蛇口のハンドルを開く方向','打开龙头手柄的方向','打開龍頭把手的方向']),
-      guide('purifier-4f',['정수 전용 수전의 손잡이를 돌려 물을 받으세요.','Turn the handle on the dedicated filtered-water tap.','浄水専用の蛇口のハンドルを回します。','转动净水专用龙头的手柄取水。','轉動淨水專用龍頭的把手取水。'])
+      annotated('cuckoo','Cuckoo CP-AD011UGW',['수전 손잡이를 여는 방향','Which way to open the tap handle','蛇口のハンドルを開く方向','打开龙头手柄的方向','打開龍頭把手的方向']),
+      manualArt('cuckoo','Cuckoo CP-AD011UGW',['수전 열림 방향','Direction to open the tap','蛇口を開く方向','打开龙头的方向','打開龍頭的方向']),
     ],
     title:['4층 직수 정수기','4F filtered-water tap','4階の浄水専用の蛇口','4 楼净水龙头','4 樓淨水龍頭'],
     model:'Cuckoo CP-AD011UGW',
@@ -198,10 +213,13 @@ export const laundryItems = [
   {
     id:'washer-2f', symbol:'laundry', title:['2층 복도 세탁기','2F corridor washer','2階廊下の洗濯機','2 楼走廊洗衣机','2 樓走廊洗衣機'],
     visuals:[
-      official('samsung-washer','Samsung WF40F09M0Y',['전원 → 표준세탁 → 동작/일시정지','Power → Normal wash → Start / Pause','電源 → 標準洗濯 → スタート／一時停止','电源 → 标准洗涤 → 启动／暂停','電源 → 標準洗滌 → 啟動／暫停']),
-      official('samsung-detergent','Samsung WF40F09M0Y',['세탁용 세제를 넣는 서랍','Where to add laundry detergent','洗剤を入れる引き出し','放洗涤剂的抽屉','放洗劑的抽屜'])
+      annotated('samsung-washer','Samsung WF40F09M0Y',['전원 → 표준세탁 → 동작/일시정지','Power → Normal wash → Start / Pause','電源 → 標準洗濯 → スタート／一時停止','电源 → 标准洗涤 → 启动／暂停','電源 → 標準洗滌 → 啟動／暫停']),
+      manualArt('samsung-washer','Samsung WF40F09M0Y',['세탁기 조작부 전체','Full washer control panel','洗濯機の操作部全体','洗衣机控制面板','洗衣機控制面板']),
+      annotated('samsung-detergent','Samsung WF40F09M0Y',['세탁용 세제를 넣는 서랍','Where to add laundry detergent','洗剤を入れる引き出し','放洗涤剂的抽屉','放洗劑的抽屜']),
+      manualArt('samsung-detergent','Samsung WF40F09M0Y',['세제함 열기와 세제 넣기','Opening the drawer and adding detergent','洗剤ケースの開け方と洗剤の入れ方','打开抽屉并加入洗涤剂','打開抽屜並加入洗劑']),
     ],
     model:'Samsung WF40F09M0Y · 9 kg',
+    manuals:[['WF40F09M0Y','https://www.samsungsvc.co.kr/download/view?code=WF40F09M0Y&prd1DepNm=%EC%84%B8%ED%83%81%EA%B8%B0%2F%EA%B1%B4%EC%A1%B0%EA%B8%B0%2F%EC%97%90%EC%96%B4%EB%93%9C%EB%A0%88%EC%84%9C&prd2DepNm=%EB%93%9C%EB%9F%BC+%EC%84%B8%ED%83%81%EA%B8%B0']],
     controls:[
       [power, ['세탁물을 넣고 문을 닫으세요. 세제는 기기 옆에 있으며 세탁용 칸에 넣습니다. 전원을 켜세요.', 'Load the drum and close the door. Add detergent from beside the machines to the main wash compartment, then switch on.', '洗濯物を入れてドアを閉め、機器横の洗剤を洗濯用の投入口に入れ、電源を入れます。', '放入衣物并关门。将机器旁的洗涤剂加入主洗槽后开机。', '放入衣物並關門。將機器旁的洗衣劑加入主洗槽後開機。']],
       ['표준세탁 · NORMAL WASH', ['일상 세탁은 다이얼을 표준세탁에 맞추세요. 섬세한 옷은 라벨에 맞는 코스를 선택하세요.', 'Turn the dial to 표준세탁 (Normal Wash) for everyday loads. For delicate items, choose a cycle that matches the care label.', '普段の洗濯はダイヤルを「표준세탁」（標準洗濯）に合わせます。デリケートな衣類は洗濯表示に合ったコースを選びます。', '日常衣物将旋钮转到「표준세탁」（标准洗涤）。精细衣物请按洗标选择程序。', '日常衣物將旋鈕轉到「표준세탁」（標準洗滌）。精緻衣物請依洗標選擇行程。']],
@@ -212,10 +230,13 @@ export const laundryItems = [
   {
     id:'dryer-2f', symbol:'dryer', title:['2층 복도 건조기','2F corridor dryer','2階廊下の乾燥機','2 楼走廊烘干机','2 樓走廊烘衣機'],
     visuals:[
-      official('samsung-dryer','Samsung DV90TA040KE',['코스 다이얼에서 표준건조 선택','Select 표준건조 (Normal Dry) on the dial','ダイヤルで「표준건조」標準乾燥を選びます。','用旋钮选择「표준건조」标准烘干','用旋鈕選擇「표준건조」標準烘乾']),
-      official('samsung-dryer-controls','Samsung DV90TA040KE',['전원과 동작/일시정지 버튼','Power and Start / Pause buttons','電源とスタート／一時停止ボタン','电源与启动／暂停按钮','電源與啟動／暫停按鈕'])
+      annotated('samsung-dryer','Samsung DV90TA040KE',['코스 다이얼에서 표준건조 선택','Select 표준건조 (Normal Dry) on the dial','ダイヤルで「표준건조」標準乾燥を選びます。','用旋钮选择「표준건조」标准烘干','用旋鈕選擇「표준건조」標準烘乾']),
+      annotated('samsung-dryer-controls','Samsung DV90TA040KE',['전원과 동작/일시정지 버튼','Power and Start / Pause buttons','電源とスタート／一時停止ボタン','电源与启动／暂停按钮','電源與啟動／暫停按鈕']),
+      manualArt('samsung-dryer','Samsung DV90TA040KE',['건조 코스 다이얼','Dryer cycle dial','乾燥コースダイヤル','烘干程序旋钮','烘乾行程旋鈕']),
+      manualArt('samsung-dryer-controls','Samsung DV90TA040KE',['표시창과 조작 버튼','Display and operating buttons','表示部と操作ボタン','显示屏和操作按键','顯示幕與操作按鈕']),
     ],
     model:'Samsung DV90TA040KE · 9 kg',
+    manuals:[['DV90TA040KE','https://www.samsung.com/sec/support/model/DV90TA040KE/']],
     controls:[
       [power, ['건조 가능한 옷만 넣고 문을 닫은 뒤 전원을 켜세요.', 'Load only dryer-safe items, close the door and switch the dryer on.', '乾燥機対応の衣類だけを入れ、ドアを閉めて電源を入れます。', '只放入可烘干的衣物，关门后开机。', '只放入可烘乾的衣物，關門後開機。']],
       ['표준건조 · NORMAL DRY', ['일상 세탁물은 표준건조를 선택하세요. 동작/일시정지를 눌러 작동하고, 종료 후 옷을 꺼내세요.', 'Select 표준건조 (Normal Dry) for everyday items. Press 동작/일시정지 (Start / Pause) and remove the load when the cycle ends.', '普段の洗濯物は「표준건조」を選び、「동작/일시정지」（スタート／一時停止）を押します。終了後に取り出します。', '日常衣物选择「표준건조」标准烘干，按「동작/일시정지」（启动／暂停），结束后取出。', '日常衣物選擇「표준건조」標準烘乾，按「동작/일시정지」（啟動／暫停），結束後取出。']],
@@ -225,9 +246,11 @@ export const laundryItems = [
   {
     id:'washer-dryer', symbol:'laundry', title:['3·4층 세탁·건조 겸용','3F and 4F washer-dryer','3・4階の洗濯乾燥機','3、4 楼洗烘一体机','3、4 樓洗脫烘一體機'],
     visuals:[
-      official('lg','LG FY9WTB',['코스 다이얼과 전원·시작 버튼','Cycle dial, Power and Start buttons','コースダイヤルと電源・スタートボタン','程序旋钮、电源与启动键','行程旋鈕、電源與啟動鍵'])
+      annotated('lg','LG FY9WTB',['코스 다이얼과 전원·시작 버튼','Cycle dial, Power and Start buttons','コースダイヤルと電源・スタートボタン','程序旋钮、电源与启动键','行程旋鈕、電源與啟動鍵']),
+      manualArt('lg','LG FY9WTB',['세탁·건조기 조작부 전체','Full washer-dryer control panel','洗濯乾燥機の操作部全体','洗烘一体机控制面板','洗脫烘衣機控制面板']),
     ],
     model:'LG FY9WTB · Wash 9 kg / Dry 4.5 kg',
+    manuals:[['FY9WTB','https://gscs-manual.lge.com/DFZ/MFL71995313/ko-kr/main.html?model=FY9WTB']],
     photo:{ id:'guide-laundry', marks:[[26,70]], caption:['301호 실제 사진 · 조리대 아래의 LG 세탁·건조기','Room 301 · LG washer-dryer underneath the counter','301号室の実物写真・調理台下のLG洗濯乾燥機','301 号房实拍 · 台面下方的 LG 洗烘一体机','301 號房實拍 · 檯面下方的 LG 洗脫烘一體機'] },
     controls:[
       [power, ['세탁물을 넣고 문을 닫으세요. 세제는 객실 싱크대 하부장에 있습니다. 세탁할 때 세제를 넣은 뒤 전원을 켜세요.', 'Load the drum and close the door. Detergent is in the cabinet below the room sink. Add it for washing, then switch on.', '洗濯物を入れてドアを閉めます。洗剤は客室の流し台下の収納にあります。洗濯時は洗剤を入れて電源を入れます。', '放入衣物并关门。洗涤剂在客房水槽下方柜内。洗衣时加洗涤剂后开机。', '放入衣物並關門。洗衣劑在客房水槽下方櫃內。洗衣時加洗衣劑後開機。']],

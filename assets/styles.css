@@ -384,9 +384,6 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .facility-tile:is(:hover, :focus-visible), .facility-tabs a:hover { background: var(--sand); }
 .facility-tile:focus-visible, .facility-tabs a:focus-visible { outline-offset: -3px; }
 .facility-detail .device-carousel { margin: 0; }
-.facility-detail .device-carousel[data-device-carousel] .device-track { gap: 8px; background: var(--paper); }
-.facility-detail .device-carousel[data-device-carousel] .device-frame { flex-basis: calc(100% - 24px); }
-.facility-detail .device-carousel[data-device-carousel] .device-frame:last-child { margin-inline-end: 24px; }
 .facility-detail .device-carousel:not([data-device-carousel]) figcaption { min-height: 0; }
 .facility-heat-section + .facility-heat-section { margin-top: 28px; }
 .facility-heat-section > h2 { padding: 10px 12px; background: var(--sand); font-size: 24px; scroll-margin-top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 12px); }
@@ -423,6 +420,9 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .device-track { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
 .device-track::-webkit-scrollbar { display: none; }
 .device-frame { flex: 0 0 100%; min-width: 0; aspect-ratio: 4 / 3; scroll-snap-align: start; position: relative; display: grid; border: 0; padding: 0; background: #eee8df; }
+[data-device-carousel] .device-track { gap: 8px; background: var(--paper); }
+[data-device-carousel] .device-frame { flex-basis: calc(100% - 24px); }
+[data-device-carousel] .device-frame:last-child { margin-inline-end: 24px; }
 .device-frame:focus-visible { outline-offset: -4px; }
 .device-image { position: absolute; inset: 0; }
 .device-image-portrait { width: 56.25%; margin-inline: auto; }

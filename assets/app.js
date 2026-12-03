@@ -77,7 +77,7 @@ const deviceSlides = new Map(guides.flatMap(({ items }) => items)
     ? device.heatingSections.map((section) => ({ ...section,id:heatingSectionId(section) }))
     : [device])
   .filter(({ visuals }) => visuals)
-  .map(({ id,area,photo,visuals }) => [id, !photo ? visuals : area ? [...visuals, photo] : [photo, ...visuals]]));
+  .map(({ id,photo,visuals }) => [id, photo ? [...visuals, photo] : visuals]));
 const filters = ['all','bedroom','living','bath','exterior'];
 const formatNumber = (number) => String(number).padStart(2, '0');
 
@@ -428,13 +428,14 @@ function deviceInstructions({ controls,text,note }) {
 }
 
 function deviceArticle(device) {
-  const { id,title,model,symbol } = device;
+  const { id,title,model,symbol,manuals } = device;
   const heading = localize(title);
   return `<article class="information guide-detail device-detail">
     <h2 class="device-title" id="device-${id}" tabindex="-1">${deviceSymbol(symbol)}<span>${heading}</span></h2>
     ${model ? `<p class="device-model">${model}</p>` : ''}
     ${deviceCarousel(id,heading)}
     ${deviceInstructions(device)}
+    ${deviceManualLinks(manuals)}
   </article>`;
 }
 
@@ -500,14 +501,18 @@ function heatingDetail(device) {
   return `${facilityHeading(device)}<div class="section content-section facility-detail">${sections}</div>`;
 }
 
+function deviceManualLinks(manuals = []) {
+  return manuals.map(([modelName,url]) => external(url,
+    `<span>${t('deviceManual')} · ${modelName}</span>${icon('forward')}`, 'facility-manual')).join('');
+}
+
 function applianceDetail(device) {
   if (device.heatingSections) return heatingDetail(device);
-  const { id,title,manuals = [] } = device;
+  const { id,title,manuals } = device;
   return `${facilityHeading(device)}<div class="section content-section facility-detail">
     ${deviceCarousel(id,localize(title),true)}
     ${facilityInstructions(device)}
-    ${manuals.map(([modelName,url]) => external(url,
-      `<span>${t('deviceManual')} · ${modelName}</span>${icon('forward')}`, 'facility-manual')).join('')}
+    ${deviceManualLinks(manuals)}
   </div>`;
 }
 
