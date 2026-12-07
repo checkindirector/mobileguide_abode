@@ -3,7 +3,7 @@ const annotated = (id,source,caption) => ({ id:`device-official-${id}`, kind:'de
 const manualArt = (id,source,caption) => ({ id:`device-manual-${id}`, kind:'deviceManualExcerpt', source, caption });
 const productArt = (id,source,caption) => ({ id:`device-reference-${id}`, kind:'deviceProductReference', source, caption });
 
-const power = '⏻';
+const power = '전원 · POWER';
 const laundryHours = [
   '이용 시간은 오전 9시부터 오후 9시 전까지입니다.',
   'Use the laundry between 9 AM and 9 PM.',
@@ -88,9 +88,9 @@ export const applianceItems = [
     manuals:[['MP-JU4001J (日本語)','https://proj.maxell.co.jp/service/pdf/MP-JU4001J_m_simple_00jpn1.pdf']],
     photo:{ id:'guide-abode-projector-room', marks:[[80,17]], caption:['4층 실제 사진 · 거실 천장에 설치된 프로젝터','Fourth floor · Projector mounted on the lounge ceiling','4階の実物写真・リビング天井のプロジェクター','4 楼实拍 · 客厅天花板上的投影仪','4 樓實拍 · 客廳天花板上的投影機'] },
     controls:[
-      ['⏻ · 3 SEC', ['프로젝터 리모컨의 빨간 전원 버튼을 3초간 누르세요.', 'Hold the red power button on the projector remote for three seconds.', 'プロジェクターのリモコンの赤い電源ボタンを3秒間長押しします。', '长按投影仪遥控器的红色电源键 3 秒。', '長按投影機遙控器的紅色電源鍵 3 秒。']],
+      [`${power} · 3 SEC`, ['프로젝터 리모컨의 빨간 전원 버튼을 3초간 누르세요.', 'Hold the red power button on the projector remote for three seconds.', 'プロジェクターのリモコンの赤い電源ボタンを3秒間長押しします。', '长按投影仪遥控器的红色电源键 3 秒。', '長按投影機遙控器的紅色電源鍵 3 秒。']],
       ['STATUS · GREEN', ['천장 본체의 상태등이 초록색으로 켜질 때까지 기다리세요.', 'Wait for the status light on the ceiling unit to turn solid green.', '天井の本体のランプが緑色に点灯するまで待ちます。', '等待天花板上主机的状态灯变为常亮绿色。', '等待天花板上主機的狀態燈變為恆亮綠色。']],
-      ['TV ⏻', ['초록색 표시등이 켜지면 별도의 TV 리모컨에서 전원을 누르세요. 화면이 나오지 않으면 호스트에게 문의하세요.', 'Once the light is green, press power on the separate TV remote. Message your host if no picture appears.', '緑色に点灯したら、別のテレビ用リモコンの電源を押します。映らない場合はホストへご連絡ください。', '绿灯亮起后，按另一支电视遥控器的电源键。没有画面时请联系房东。', '綠燈亮起後，按另一支電視遙控器的電源鍵。沒有畫面時請聯絡房東。']],
+      ['TV 전원 · TV POWER', ['초록색 표시등이 켜지면 별도의 TV 리모컨에서 전원을 누르세요. 화면이 나오지 않으면 호스트에게 문의하세요.', 'Once the light is green, press power on the separate TV remote. Message your host if no picture appears.', '緑色に点灯したら、別のテレビ用リモコンの電源を押します。映らない場合はホストへご連絡ください。', '绿灯亮起后，按另一支电视遥控器的电源键。没有画面时请联系房东。', '綠燈亮起後，按另一支電視遙控器的電源鍵。沒有畫面時請聯絡房東。']],
     ],
   },
   {
@@ -133,7 +133,7 @@ export const applianceItems = [
     manuals:[['IH-232S','https://www.haatz.com/upload/manual/202601/1767614269_m0152470_20260105205749.pdf']],
     photo:{ id:'guide-laundry', marks:[[32,56]], caption:['301호 실제 사진 · 싱크대 오른쪽 검은 인덕션 상판','Room 301 · Black cooktop to the right of the sink','301号室の実物写真・流しの右にある黒いIH調理器','301 号房实拍 · 水槽右侧的黑色电磁炉','301 號房實拍 · 水槽右側的黑色電磁爐'] },
     controls:[
-      ['⏻ → INDUCTION + / −', ['인덕션용 냄비나 팬을 화구 가운데에 놓으세요. 전원을 약 1초간 누른 뒤 오른쪽 Induction + / −로 화력을 조절하세요. 왼쪽 Timer는 작동 시간을 설정합니다.', 'Centre an induction-compatible pan on the cooking zone. Hold Power for about one second, then adjust the heat with Induction + / − on the right. Timer on the left sets the cooking time.', 'IH対応の鍋を加熱部の中央に置きます。電源を約1秒押し、右側のInduction + / −で火力を調節します。左側のTimerで時間を設定できます。', '将电磁炉适用的锅放在炉区中央。按住电源键约 1 秒，再用右侧 Induction + / − 调节火力。左侧 Timer 用于设置时间。', '將電磁爐適用的鍋放在爐區中央。按住電源鍵約 1 秒，再用右側 Induction + / − 調整火力。左側 Timer 用於設定時間。']],
+      [`${power} → INDUCTION + / −`, ['인덕션용 냄비나 팬을 화구 가운데에 놓으세요. 전원을 약 1초간 누른 뒤 오른쪽 Induction + / −로 화력을 조절하세요. 왼쪽 Timer는 작동 시간을 설정합니다.', 'Centre an induction-compatible pan on the cooking zone. Hold Power for about one second, then adjust the heat with Induction + / − on the right. Timer on the left sets the cooking time.', 'IH対応の鍋を加熱部の中央に置きます。電源を約1秒押し、右側のInduction + / −で火力を調節します。左側のTimerで時間を設定できます。', '将电磁炉适用的锅放在炉区中央。按住电源键约 1 秒，再用右侧 Induction + / − 调节火力。左侧 Timer 用于设置时间。', '將電磁爐適用的鍋放在爐區中央。按住電源鍵約 1 秒，再用右側 Induction + / − 調整火力。左側 Timer 用於設定時間。']],
       ['H', ['조리를 마치면 전원을 끄세요. H가 표시되면 상판이 아직 뜨거우니 손대지 마세요.', 'Switch off after cooking. The H indicator means the glass is still hot. Keep your hands off it.', '調理後は電源を切ります。Hの表示中は天板が熱いため触れないでください。', '烹饪后请关闭电源。显示 H 表示台面仍热，请勿触摸。', '烹調後請關閉電源。顯示 H 代表檯面仍熱，請勿觸摸。']],
     ],
   },
