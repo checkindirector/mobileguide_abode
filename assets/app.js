@@ -591,12 +591,14 @@ function localPhotoCredits() {
   </details>`;
 }
 
+const tourSummary = () => t('homeToursMore').replace('{places}',sights.length).replace('{n}',courses.length);
+
 function nearbyPreview(detail) {
   const tours = detail === 'tours';
   const picks = (tours ? courses : dining).slice(0,2);
   const href = `#local/${detail}`;
   const title = t(tours ? 'homeTours' : 'food');
-  const more = t(tours ? 'homeToursMore' : 'homeFoodMore').replace('{n}',tours ? courses.length : dining.length);
+  const more = tours ? tourSummary() : t('homeFoodMore').replace('{n}',dining.length);
   return `<section class="nearby-preview neighborhood-${detail}" aria-labelledby="home-nearby-${detail}">
     <p class="eyebrow" lang="en">${tours ? 'NEARBY TOURS' : 'NEARBY PICKS'}</p><h2 id="home-nearby-${detail}">${title}</h2>
     <div class="nearby-list">${picks.map((item) => `<a class="nearby-card" href="${href}/${item.id}">
@@ -660,7 +662,7 @@ function courseDetail(course) {
 function coursePicker() {
   return `<section class="section local-course-picker" aria-labelledby="course-picker-title">
     <div class="local-course-heading"><p class="eyebrow">${t('homeTours')}</p>${action('course-directory',`${t('allSights').replace('{n}',sights.length)} ${icon('down')}`,'course-directory-link')}</div>
-    <h1 id="course-picker-title">${t('coursePicker')}</h1>
+    <h1 id="course-picker-title">${t('coursePicker').replace('{n}',courses.length)}</h1>
     <div class="local-course-choices">${courses.map((course) => `<button type="button" data-action="day-course" data-value="${course.id}" aria-expanded="${selectedCourse === course.id}" aria-controls="local-course-detail">
       ${localPhoto(course.photo,{ eager:true })}<span><strong>${localize(course.title)}</strong><small>${courseArea(course)} · ${courseMode(course.mode)}</small>${icon('down')}</span>
     </button>`).join('')}</div>
@@ -687,7 +689,7 @@ function localPage(path) {
   if (!detail) {
     return `${pageHeading('LOCAL NOTES',t('localTitle'),t('localIntro'))}<section class="section local-entries">
       ${link('#local/food',`${icon('food')}<span><strong>${t('food')}</strong><small>${t('homeFoodMore').replace('{n}',dining.length)}</small></span>${icon('forward')}`)}
-      ${link('#local/tours',`${icon('compass')}<span><strong>${t('homeTours')}</strong><small>${t('homeToursMore').replace('{n}',courses.length)}</small></span>${icon('forward')}`)}
+      ${link('#local/tours',`${icon('compass')}<span><strong>${t('homeTours')}</strong><small>${tourSummary()}</small></span>${icon('forward')}`)}
     </section>`;
   }
   const tours = detail === 'tours';
