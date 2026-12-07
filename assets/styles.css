@@ -301,6 +301,10 @@ main:focus { outline: 0; }
 .parking-photos svg { width: 15px; height: 15px; }
 .parking-street { margin-top: 17px; border-top: 1px solid #D8CCBA; padding-top: 15px; }
 .parking-street h3 { font-size: 16px; line-height: 1.35; }
+.parking-address { display: flex; align-items: center; gap: 5px; margin: 12px 0 8px; font-size: 15px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.parking-address svg { width: 16px; height: 16px; color: var(--journal-umber); }
+.parking-maps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin-bottom: 14px; }
+.parking-maps .button { min-height: 44px; padding: 6px 3px; background: var(--paper); font-size: 13px; font-weight: 700; line-height: 1.3; }
 .parking-street strong { display: block; margin-top: 9px; color: var(--journal-umber); font-size: 15px; font-weight: 750; text-wrap: balance; }
 .parking-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 3px 0 -10px; }
 .parking-links .text-link { padding-inline: 0; color: var(--journal-umber); }

@@ -368,9 +368,14 @@ function locationPage(detail) {
       <div class="parking-street">
         <h3>${t('parkingPublic')}</h3>
         <p class="body-copy">${localize(parkingInfo.fallback)}</p>
+        <p class="parking-address" lang="ko">${icon('pin')}${parkingInfo.address}</p>
+        <div class="parking-maps" role="group" aria-label="${t('parkingMap')}">
+          ${external(naver(parkingInfo.address),t('naver'))}
+          ${external(google(parkingInfo.point),t('google'))}
+        </div>
         <strong>${localize(parkingInfo.rate)}</strong>
         <p class="body-copy">${localize(parkingInfo.note)}</p>
-        <div class="parking-links">${external(naver('마포구 청기와 노상공영주차장'),t('parkingMap'),'text-link')}${external(parkingInfo.feesUrl,t('parkingFees'),'text-link')}</div>
+        <div class="parking-links">${external(parkingInfo.feesUrl,t('parkingFees'),'text-link')}</div>
       </div>
     </article>
     <article class="information">

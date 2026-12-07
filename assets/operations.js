@@ -12,6 +12,9 @@ export const wifiPasswordNotice = {
 
 const luggage = ['입실 전과 퇴실 후에는 지하 1층 계단 아래 짐 보관소를 이용할 수 있습니다. 얼리 체크인과 레이트 체크아웃은 운영하지 않습니다.', 'You may leave bags beneath the stairs on level B1 before check-in or after check-out. Early check-in and late check-out are unavailable.', '入室前と退室後は、地下1階の階段下にある荷物置き場をご利用いただけます。アーリーチェックインとレイトチェックアウトはできません。', '入住前和退房后均可使用地下一层楼梯下方的行李寄存处。不提供提前入住和延迟退房。', '入住前與退房後皆可使用地下一層樓梯下的行李寄存處。無法提前入住或延後退房。'];
 export const parkingInfo = {
+  address:'서울 마포구 서교동 476-22',
+  // Street parking along Cheonggiwa 2, not the accommodation entrance.
+  point:'37.55461455,126.91258587',
   onsite:[
     '건물 옆에 선착순으로 최대 3대까지 무료 주차할 수 있어요. 이중 주차가 필요할 수 있습니다.',
     'Free parking beside ABODE is available for up to three cars, first come, first served. You may need to park behind another car.',
@@ -20,11 +23,11 @@ export const parkingInfo = {
     '大樓旁最多可免費停放3輛車，先到先停。有時需停在其他車輛後方。',
   ],
   fallback:[
-    '만차 시 건물 앞 도로의 청기와 노상공영주차장을 이용해 주세요.',
-    'If full, use the Cheonggiwa public parking spaces on the street in front of ABODE.',
-    '満車の際は建物前の道路にあるチョンギワ（청기와）公営路上駐車場をご利用ください。',
-    '如已停满，可使用楼前道路上的青瓦（청기와）公共路边停车位。',
-    '如已停滿，可使用大樓前道路上的青瓦（청기와）公有路邊停車格。',
+    '만차 시 건물 앞 도로의 청기와2 노상공영주차장을 이용해 주세요.',
+    'If full, use Cheonggiwa 2 (청기와2) public street parking in front of ABODE.',
+    '満車の際は建物前のチョンギワ2（청기와2）公営路上駐車場をご利用ください。',
+    '如已停满，可使用楼前的青瓦2号（청기와2）公共路边停车位。',
+    '如已停滿，可使用大樓前的青瓦2號（청기와2）公有路邊停車格。',
   ],
   rate:['평일 11:00–21:00 · 5분당 250원','Mon–Fri 11:00–21:00 · ₩250 per 5 min','平日 11:00–21:00・5分ごとに250ウォン','工作日 11:00–21:00 · 每5分钟250韩元','平日 11:00–21:00 · 每5分鐘250韓元'],
   note:['주말·공휴일은 무료입니다. 주차 전 현장 표지판을 확인해 주세요.','Free on weekends and public holidays. Check the posted signs before parking.','土日・祝日は無料です。駐車前に現地の標識をご確認ください。','周末及节假日免费。停车前请查看现场标志。','週末及國定假日免費。停車前請查看現場標示。'],
@@ -35,7 +38,7 @@ export const parkingInfo = {
   ],
 };
 export const parking = parkingInfo.onsite.map((text,i) =>
-  [text,parkingInfo.fallback[i],parkingInfo.rate[i] + (i < 2 ? '.' : '。'),parkingInfo.note[i]].join(' ')
+  [text,parkingInfo.fallback[i],parkingInfo.address + ' ·',parkingInfo.rate[i] + (i < 2 ? '.' : '。'),parkingInfo.note[i]].join(' ')
 );
 
 export const guides = [
