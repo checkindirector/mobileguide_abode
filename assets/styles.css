@@ -292,6 +292,18 @@ main:focus { outline: 0; }
 [data-page="guide/laundry"] .information h2, [data-page="guide/waste"] .information h2 { font-size: 18px; font-weight: 700; line-height: 1.25; }
 [data-page="guide/wifi"] .information h2 { line-height: 1.25; }
 .parking-info { padding: 17px; border: 1px solid var(--line); background: var(--sand); }
+.parking-info .body-copy { margin-top: 7px; color: #434343; font-weight: 500; }
+.parking-photos { display: grid; grid-template-columns: 16fr 9fr; gap: 6px; margin-top: 14px; }
+.parking-photos button { position: relative; min-width: 0; padding: 0; background: none; border: 0; }
+.parking-photos img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.parking-photos button + button img { aspect-ratio: 3 / 4; }
+.parking-photos span { position: absolute; right: 6px; bottom: 6px; padding: 6px; background: var(--paper); border-radius: 50%; }
+.parking-photos svg { width: 15px; height: 15px; }
+.parking-street { margin-top: 17px; border-top: 1px solid #D8CCBA; padding-top: 15px; }
+.parking-street h3 { font-size: 16px; line-height: 1.35; }
+.parking-street strong { display: block; margin-top: 9px; color: var(--journal-umber); font-size: 15px; font-weight: 750; text-wrap: balance; }
+.parking-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 3px 0 -10px; }
+.parking-links .text-link { padding-inline: 0; color: var(--journal-umber); }
 .parking-info, .airport-arrivals, .guide-detail h2[id] { scroll-margin-top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 12px); }
 .parking-info h2 { display: flex; align-items: center; gap: 9px; font-size: 19px; line-height: 1.3; }
 .guide-detail:first-child { margin-top: 0; padding-top: 19px; }

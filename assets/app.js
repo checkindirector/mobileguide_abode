@@ -4,7 +4,7 @@ import { applianceItems } from './equipment.js';
 import { applianceAreas, helpTopics, matchHelp, normalize } from './guest-tools.js';
 import { label, languages, translate } from './i18n.js';
 import { courses, dining, localPhotos, routeCoordinates, sights } from './local-guide.js';
-import { buildingMaps, faq, guides, parking, wifiNetworks, wifiPasswordNotice } from './operations.js';
+import { buildingMaps, faq, guides, parkingInfo, wifiNetworks, wifiPasswordNotice } from './operations.js';
 
 const paths = {
   home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
@@ -361,7 +361,17 @@ function locationPage(detail) {
     <div class="map-actions">${external(buildingMaps.naver,t('naver'))}${external(buildingMaps.google,t('google'))}${action('copy-address',`${icon('copy')}${t('copy')}`,'button button-cream')}</div>
     <article class="information parking-info" id="parking" aria-labelledby="parking-title" tabindex="-1">
       <h2 id="parking-title">${icon('car')}${t('parkingHeading')}</h2>
-      <p class="body-copy">${localize(parking)}</p>
+      <p class="body-copy">${localize(parkingInfo.onsite)}</p>
+      <div class="parking-photos">${parkingInfo.photos.map(({ id,alt },index) =>
+        `<button type="button" data-action="parking-photo" data-value="${index}" aria-label="${t('enlarge')} · ${localize(alt)}">${image(id,'',localize(alt))}<span>${icon('expand')}</span></button>`
+      ).join('')}</div>
+      <div class="parking-street">
+        <h3>${t('parkingPublic')}</h3>
+        <p class="body-copy">${localize(parkingInfo.fallback)}</p>
+        <strong>${localize(parkingInfo.rate)}</strong>
+        <p class="body-copy">${localize(parkingInfo.note)}</p>
+        <div class="parking-links">${external(naver('마포구 청기와 노상공영주차장'),t('parkingMap'),'text-link')}${external(parkingInfo.feesUrl,t('parkingFees'),'text-link')}</div>
+      </div>
     </article>
     <article class="information">
       ${sectionHeading('ENTRANCE',t('entrance'),localize(arrival.entrance))}
@@ -920,6 +930,9 @@ document.addEventListener('click', (event) => {
     case 'day-course': selectCourse(selectedCourse === value ? null : value,value); break;
     case 'course-close': selectCourse(null,value); break;
     case 'course-directory': jumpToSection(document.getElementById('local-directory'),true); break;
+    case 'parking-photo':
+      openPhotoViewer(parkingInfo.photos.map(({ id,alt }) => ({ id,alt:localize(alt),description:localize(alt) })),Number(value));
+      break;
     case 'local-photo': {
       const photo = localPhotos[value];
       const alt = localize(photo.alt);

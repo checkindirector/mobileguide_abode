@@ -11,7 +11,32 @@ export const wifiPasswordNotice = {
 };
 
 const luggage = ['입실 전과 퇴실 후에는 지하 1층 계단 아래 짐 보관소를 이용할 수 있습니다. 얼리 체크인과 레이트 체크아웃은 운영하지 않습니다.', 'You may leave bags beneath the stairs on level B1 before check-in or after check-out. Early check-in and late check-out are unavailable.', '入室前と退室後は、地下1階の階段下にある荷物置き場をご利用いただけます。アーリーチェックインとレイトチェックアウトはできません。', '入住前和退房后均可使用地下一层楼梯下方的行李寄存处。不提供提前入住和延迟退房。', '入住前與退房後皆可使用地下一層樓梯下的行李寄存處。無法提前入住或延後退房。'];
-export const parking = ['숙소 무료 주차는 최대 3대까지 선착순으로 이용할 수 있으며, 이중 주차가 필요할 수 있습니다. 만차 시 건물 앞 노상 공영주차장의 현장 요금과 운영 시간을 확인해 주세요.', 'Free on-site parking is first come, first served for up to three vehicles. Double parking may be needed. If full, check the posted rates and hours for the public street parking in front.', '宿の無料駐車場は先着3台までで、縦列駐車になる場合があります。満車の場合は、建物前の公営路上駐車場で料金と営業時間をご確認ください。', '住宿提供最多 3 个免费车位，先到先得，可能需要双排停车。车位已满时，请查看楼前市政路边停车位的现场价格和开放时间。', '住宿提供最多 3 個免費車位，先到先得，可能需要併排停車。車位已滿時，請查看樓前公有路邊停車位的現場費率與開放時間。'];
+export const parkingInfo = {
+  onsite:[
+    '건물 옆에 선착순으로 최대 3대까지 무료 주차할 수 있어요. 이중 주차가 필요할 수 있습니다.',
+    'Free parking beside ABODE is available for up to three cars, first come, first served. You may need to park behind another car.',
+    '建物横に先着順で最大3台まで無料で駐車できます。ほかの車の後ろに駐車する場合があります。',
+    '楼旁最多可免费停放3辆车，先到先停。有时需要停在其他车辆后方。',
+    '大樓旁最多可免費停放3輛車，先到先停。有時需停在其他車輛後方。',
+  ],
+  fallback:[
+    '만차 시 건물 앞 도로의 청기와 노상공영주차장을 이용해 주세요.',
+    'If full, use the Cheonggiwa public parking spaces on the street in front of ABODE.',
+    '満車の際は建物前の道路にあるチョンギワ（청기와）公営路上駐車場をご利用ください。',
+    '如已停满，可使用楼前道路上的青瓦（청기와）公共路边停车位。',
+    '如已停滿，可使用大樓前道路上的青瓦（청기와）公有路邊停車格。',
+  ],
+  rate:['평일 11:00–21:00 · 5분당 250원','Mon–Fri 11:00–21:00 · ₩250 per 5 min','平日 11:00–21:00・5分ごとに250ウォン','工作日 11:00–21:00 · 每5分钟250韩元','平日 11:00–21:00 · 每5分鐘250韓元'],
+  note:['주말·공휴일은 무료입니다. 주차 전 현장 표지판을 확인해 주세요.','Free on weekends and public holidays. Check the posted signs before parking.','土日・祝日は無料です。駐車前に現地の標識をご確認ください。','周末及节假日免费。停车前请查看现场标志。','週末及國定假日免費。停車前請查看現場標示。'],
+  feesUrl:'https://www.mfmc.or.kr/view/park/menu1_2.php',
+  photos:[
+    { id:'parking-wide',alt:['건물 옆 주차장 진입로와 주차선','Driveway and marked spaces beside ABODE','建物横の駐車場入口と駐車区画','楼旁车道与停车位标线','大樓旁車道與停車格標線'] },
+    { id:'parking-side',alt:['외벽을 따라 안쪽으로 이어지는 주차 공간','Parking area along the side wall','外壁に沿って奥へ続く駐車スペース','沿外墙向内延伸的停车区','沿外牆向內延伸的停車區'] },
+  ],
+};
+export const parking = parkingInfo.onsite.map((text,i) =>
+  [text,parkingInfo.fallback[i],parkingInfo.rate[i] + (i < 2 ? '.' : '。'),parkingInfo.note[i]].join(' ')
+);
 
 export const guides = [
   {
