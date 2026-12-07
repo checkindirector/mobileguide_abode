@@ -1,8 +1,9 @@
-import { airportAccessPhoto, airportBus, airportGuide, arrival, address, booking, cover, courses, neighborhoodPhotos, nightBus, photoRooms, photos, places, rooms, timetable } from './content.js';
+import { airportBus, airportGuide, arrival, address, booking, cover, nightBus, photoRooms, photos, rooms, timetable } from './content.js';
 import { directPanelLabels } from './equipment-labels.js';
 import { applianceItems } from './equipment.js';
 import { applianceAreas, helpTopics, matchHelp, normalize } from './guest-tools.js';
 import { label, languages, translate } from './i18n.js';
+import { courses, dining, localPhotos, routeCoordinates, sights } from './local-guide.js';
 import { buildingMaps, faq, guides, parking, wifiNetworks, wifiPasswordNotice } from './operations.js';
 
 const paths = {
@@ -63,6 +64,8 @@ const sectionTargets = {
   'location/from-airport':'airport-arrivals',
   'guide/check-in/arrival':'check-in-steps',
   'guide/check-in/checkout':'check-out-steps',
+  ...Object.fromEntries(dining.map(({ id }) => [`local/food/${id}`,`place-${id}`])),
+  ...Object.fromEntries(courses.map(({ id }) => [`local/tours/${id}`,'local-course-detail'])),
 };
 const extraRoutes = ['location/airport', ...Object.keys(sectionTargets), 'local/food', 'local/tours'];
 const main = document.querySelector('#main');
@@ -90,6 +93,7 @@ let galleryFilter = 'all';
 let galleryRoom = 'all';
 let placeFilter = 'all';
 let placeQuery = '';
+let selectedCourse = null;
 let lightboxIndex = 0;
 let lightboxPhotos = [];
 let toastTimeout;
@@ -120,8 +124,7 @@ function sectionHeading(english, title, description = '') {
 }
 
 function siteFooter() {
-  const credits = route === 'home' ? `<details class="photo-credits"><summary>${t('photoSources')}</summary><ul>${places.filter(({ query }) => neighborhoodPhotos[query]).map((place) => `<li>${localize(place.name)} · ${photoAttribution(neighborhoodPhotos[place.query])}</li>`).join('')}<li>${t('airportRailPhoto')} · ${photoAttribution(airportAccessPhoto)}</li></ul></details>` : '';
-  return `<footer class="footer"><a class="wordmark" href="#home" aria-label="${t('brand')} · ${t('home')}">${brandMark}</a><p>${t('addresses')}</p><p>${t('stayBrand')}</p>${credits}</footer>`;
+  return `<footer class="footer"><a class="wordmark" href="#home" aria-label="${t('brand')} · ${t('home')}">${brandMark}</a><p>${t('addresses')}</p><p>${t('stayBrand')}</p></footer>`;
 }
 
 function bookingBlock(isPage = false) {
@@ -195,7 +198,7 @@ function arrivalEditorial() {
       </div>
     </div>
     <a class="airport-access-card" href="#location/from-airport">
-      ${photoImage(airportAccessPhoto)}
+      <span class="airport-access-illustration" aria-hidden="true">${icon('plane')}</span>
       <span class="airport-access-copy"><small lang="en" aria-hidden="true">AIRPORT ACCESS</small><strong>${t('airportToAbode')}</strong></span>
       ${icon('forward')}
     </a>
@@ -556,67 +559,129 @@ function guidePage(detail) {
   </section>`;
 }
 
-function placesFor(detail) {
-  if (detail === 'food') return places.filter(({ group }) => group === 'food');
-  if (detail === 'tours') return places.filter(({ group }) => group === 'walk');
-  return places;
+const sightById = new Map(sights.map((place) => [place.id,place]));
+const courseById = new Map(courses.map((course) => [course.id,course]));
+const abodePoint = { id:'abode',name:['ABODE'] };
+const courseArea = (course) => [...new Set(course.stops.map((id) => localize(sightById.get(id).area)))].join(' · ');
+const courseMode = (mode) => t(mode === 'walking' ? 'routeWalk' : 'routeTransit');
+const routeMinutes = (range) => t('routeMinutes').replace('{n}',range);
+
+function localDirections(from, to, mode = 'walking') {
+  const routePoint = ({ id,name }) => {
+    const [latitude,longitude] = routeCoordinates[id];
+    return `${longitude},${latitude},${encodeURIComponent(localize(name).replaceAll(',','，'))},,`;
+  };
+  return `https://map.naver.com/p/directions/${routePoint(from)}/${routePoint(to)}/-/${mode === 'walking' ? 'walk' : 'transit'}`;
 }
 
-function photoAttribution({ credit,author,source,license,terms,adapted }) {
-  return `${external(source,author ?? t(credit),'photo-credit-link')} · ${external(terms,license,'photo-credit-link')}${adapted ? ` · ${t('photoAdapted')}` : ''}`;
-}
-
-function photoImage({ id,width,height }) {
-  return `<img src="${imagePath(id)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async">`;
-}
-
-function neighborhoodPhoto(place) {
-  const photo = neighborhoodPhotos[place.query];
-  return `<figure class="neighborhood-photo">${photoImage(photo)}<figcaption>${t('photoCredit')} ${photoAttribution(photo)}</figcaption></figure>`;
+function localPhoto(key, { zoomable = false, eager = false } = {}) {
+  const photo = localPhotos[key];
+  const alt = localize(photo.alt);
+  if (!zoomable) return `<img class="local-scene-${key}" src="${imagePath(photo.id)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  return `<button type="button" class="local-photo" data-action="local-photo" data-value="${key}" aria-label="${t('enlarge')} · ${alt}">${image(photo.id,'',alt)}<span>${icon('expand')}</span></button>`;
 }
 
 function nearbyPreview(detail) {
   const tours = detail === 'tours';
-  const inSection = placesFor(detail);
-  const picks = inSection.filter(({ featured,query }) => featured && neighborhoodPhotos[query]).slice(0,2);
+  const picks = (tours ? courses : dining).slice(0,2);
   const href = `#local/${detail}`;
   const title = t(tours ? 'homeTours' : 'food');
-  const more = t(tours ? 'homeToursMore' : 'homeFoodMore').replace('{n}',inSection.length);
+  const more = t(tours ? 'homeToursMore' : 'homeFoodMore').replace('{n}',tours ? courses.length : dining.length);
   return `<section class="nearby-preview neighborhood-${detail}" aria-labelledby="home-nearby-${detail}">
     <p class="eyebrow" lang="en">${tours ? 'NEARBY TOURS' : 'NEARBY PICKS'}</p><h2 id="home-nearby-${detail}">${title}</h2>
-    <div class="nearby-list">${picks.map((place,i) => `<a class="nearby-card" href="${href}">
-      <span class="nearby-card-media">${photoImage(neighborhoodPhotos[place.query])}${tours ? `<span class="nearby-card-number" aria-hidden="true">${formatNumber(i+1)}</span>` : ''}</span>
-      <span class="nearby-card-copy"><small>${tours && place.area ? localize(place.area) : t(place.category)}</small><strong>${localize(place.name)}</strong><span class="nearby-card-description">${tours ? t(place.category) : localize(place.about)}</span></span>
+    <div class="nearby-list">${picks.map((item) => `<a class="nearby-card" href="${href}/${item.id}">
+      <span class="nearby-card-media">${item.photo ? localPhoto(item.photo) : icon(item.category === 'cafes' ? 'kettle' : 'food')}</span>
+      <span class="nearby-card-copy"><small>${tours ? courseArea(item) : localize(item.area)}</small><strong>${localize(tours ? item.title : item.name)}</strong><span class="nearby-card-description">${tours ? `${courseMode(item.mode)} · ${routeMinutes(item.access)}` : localize(item.menu)}</span></span>
       ${icon('forward')}
     </a>`).join('')}</div>
     ${link(href,`<span>${more}</span>${icon('forward')}`,'nearby-all')}
   </section>`;
 }
 
-function placeCards(detail) {
+function placeResults(tours) {
+  const entries = tours ? sights : dining;
   const query = normalize(placeQuery);
-  const results = placesFor(detail).filter((place) => {
-    const filterMatch = placeFilter === 'all' || (placeFilter === 'picks' && place.featured) || [place.category,place.group].includes(placeFilter);
-    const keywords = [place.query,...place.name,localize(place.about),t(place.category)].map(normalize);
-    return filterMatch && (!query || keywords.some((value) => value.includes(query)));
+  const results = entries.filter((place) => {
+    const matchesFilter = placeFilter === 'all' || place.category === placeFilter ||
+      (placeFilter === 'closeBy' && place.near) || (placeFilter === 'markets' && place.category === 'history');
+    const keywords = [...place.name,...place.area,...(place.menu ?? []),localize(place.about),place.address,t(place.category)];
+    return matchesFilter && (!query || keywords.some((value) => normalize(value).includes(query)));
   });
-  return results.map((place) => `<article class="place">
-    ${neighborhoodPhotos[place.query] ? neighborhoodPhoto(place) : ''}
-    <p class="place-type">${t(place.category)}</p><h2>${localize(place.name)}</h2><p class="body-copy">${localize(place.about)}</p>
-    <div class="map-actions">${external(naver(place.query),t('naver'))}${external(google(place.query),t('google'))}${place.source ? external(place.source,place.sourceLabel ?? t('official'),'text-link') : ''}</div></article>`).join('') || `<p class="body-copy">${t('placeEmpty')}</p>`;
+  return { count:`${results.length} / ${entries.length}`, html:results.map(placeCard).join('') || `<p class="body-copy local-empty">${t('placeEmpty')}</p>` };
 }
 
-function localPage(detail) {
-  const walkingCourses = `<section class="section courses">${sectionHeading('WALKING ROUTES',t('course'))}${courses.map(({ name,stops }) => `<article class="course"><h3>${localize(name)}</h3><ol>${stops.map((i) => `<li>${external(naver(places[i].query),localize(places[i].name),'text-link')}</li>`).join('')}</ol></article>`).join('')}</section>`;
-  const views = {
-    food:['NEARBY FOOD','food','localFoodIntro',['market','meals','cafes']],
-    tours:['NEARBY TOURS','tours','toursIntro',['walk','history','culture']],
-  };
-  const [heading,title,intro,categories] = views[detail] ?? ['LOCAL NOTES','localTitle','localIntro',['food','walk']];
-  return `${pageHeading(heading,t(title),t(intro))}<section class="section content-section">
-    ${filterButtons(['picks','all',...categories],placeFilter,'local-filter')}
-    <form class="search-field place-search" data-place-form role="search" aria-label="${t('placeSearch')}"><label for="place-query" class="visually-hidden">${t('placeSearch')}</label><input id="place-query" type="search" placeholder="${t('placeSearch')}" maxlength="80"><button type="submit" aria-label="${t('search')}">${icon('search')}</button></form>
-    <div id="places" aria-live="polite">${placeCards(detail)}</div></section>${detail !== 'food' ? walkingCourses : ''}`;
+function placeCard(place, index) {
+  const secondaryName = place.name[language === 'ko' ? 1 : 0];
+  const name = localize(place.name);
+  return `<article class="local-place" id="place-${place.id}" tabindex="-1">
+    <div class="local-place-overline"><span><span aria-hidden="true">${formatNumber(index + 1)} / </span>${localize(place.area)}</span><span>${t(place.category)}</span></div>
+    <h3>${name}</h3>${secondaryName !== name ? `<p class="local-place-subtitle" lang="${language === 'ko' ? 'en' : 'ko'}">${secondaryName}</p>` : ''}
+    ${place.photo ? localPhoto(place.photo,{ zoomable:true }) : ''}
+    ${place.menu ? `<p class="local-place-menu">${localize(place.menu)}</p>` : ''}
+    <p class="body-copy">${localize(place.about)}</p>
+    <div class="local-map-actions">${external(naver(place.query),t('naver'))}${external(localDirections(abodePoint,place,place.near ? 'walking' : 'transit'),t('fromAbode'))}</div>
+    <details class="local-place-details"><summary>${t(place.menu ? 'openingInfo' : 'visitingInfo')}${icon('down')}</summary><div>
+      <p>${place.address}</p><p>${place.hours ? `${t('regularHours')} · ${place.hours}` : t('checkMapHours')}</p>
+      <div class="local-info-links">${external(google(place.query),t('google'),'text-link')}${place.source ? external(place.source,t('visitInfo'),'text-link') : ''}</div>
+    </div></details>
+  </article>`;
+}
+
+function courseDetail(course) {
+  const start = sightById.get(course.stops[0]);
+  return `<div class="local-course-body">
+    <h3>${localize(course.title)}</h3>
+    <div class="local-course-access">
+      <div><strong>ABODE → ${localize(start.name)}</strong><p>${courseMode(course.mode)} · ${routeMinutes(course.access)}</p></div>
+      ${external(localDirections(abodePoint,start,course.mode),t('fromAbode'))}
+    </div>
+    <ol class="local-course-stops">${course.stops.map((id,index) => {
+      const place = sightById.get(id);
+      const previous = sightById.get(course.stops[index - 1]);
+      return `<li>${previous ? `<p class="local-course-leg">${external(localDirections(previous,place),`${courseMode('walking')} · ${routeMinutes(course.legs[index - 1])}`,'text-link')}</p>` : ''}
+        <div class="local-stop"><span aria-hidden="true">${formatNumber(index+1)}</span><div><h4>${localize(place.name)}</h4>
+        <p>${localize(place.about)}</p>${external(naver(place.query),`${t('naver')}${icon('forward')}`,'text-link')}</div></div></li>`;
+    }).join('')}</ol>
+    <div class="local-course-actions">${action('local-photo',`${icon('expand')} ${t('coursePhoto')}`,'button button-outline',course.photo)}${action('course-close',t('otherCourse'),'button button-outline',course.id)}</div>
+  </div>`;
+}
+
+function coursePicker() {
+  return `<section class="section local-course-picker" aria-labelledby="course-picker-title">
+    <div class="local-course-heading"><p class="eyebrow">${t('homeTours')}</p>${action('course-directory',`${t('allSights').replace('{n}',sights.length)} ${icon('down')}`,'course-directory-link')}</div>
+    <h1 id="course-picker-title">${t('coursePicker')}</h1>
+    <div class="local-course-choices">${courses.map((course) => `<button type="button" data-action="day-course" data-value="${course.id}" aria-expanded="${selectedCourse === course.id}" aria-controls="local-course-detail">
+      ${localPhoto(course.photo,{ eager:true })}<span><strong>${localize(course.title)}</strong><small>${courseArea(course)} · ${courseMode(course.mode)}</small>${icon('down')}</span>
+    </button>`).join('')}</div>
+    <div id="local-course-detail" class="local-course-detail" tabindex="-1"${selectedCourse ? '' : ' hidden'}>${selectedCourse ? courseDetail(courseById.get(selectedCourse)) : ''}</div>
+  </section>`;
+}
+
+function localDirectory(tours) {
+  const categories = tours ? ['walk','scenery','markets','culture'] : ['closeBy','cafes','korean','noodles','different'];
+  const { count,html } = placeResults(tours);
+  const searchLabel = t(tours ? 'sightSearch' : 'placeSearch');
+  return `<section id="local-directory" class="section local-directory" tabindex="-1" aria-labelledby="local-directory-title">
+    <h2 id="local-directory-title">${t(tours ? 'sightsDirectory' : 'foodDirectory')}</h2>
+    <form class="place-search" data-place-form role="search" aria-label="${searchLabel}"><label for="place-query">${icon('pin')}<span class="visually-hidden">${searchLabel}</span></label><input id="place-query" type="search" placeholder="${searchLabel}" maxlength="80"></form>
+    ${filterButtons(['all',...categories],placeFilter,'local-filter')}
+    <p class="local-directory-count" lang="en"><span id="place-count" role="status">${count}</span> ${tours ? 'PLACES' : 'FOOD & CAFÉS'}</p>
+    <div id="places">${html}</div>
+    ${link(tours ? '#local/food' : '#local/tours',`<span>${t(tours ? 'food' : 'homeTours')}</span>${icon('forward')}`,'nearby-all local-other-guide')}
+  </section>`;
+}
+
+function localPage(path) {
+  const [detail] = path.split('/');
+  if (!detail) {
+    return `${pageHeading('LOCAL NOTES',t('localTitle'),t('localIntro'))}<section class="section local-entries">
+      ${link('#local/food',`${icon('food')}<span><strong>${t('food')}</strong><small>${t('homeFoodMore').replace('{n}',dining.length)}</small></span>${icon('forward')}`)}
+      ${link('#local/tours',`${icon('compass')}<span><strong>${t('homeTours')}</strong><small>${t('homeToursMore').replace('{n}',courses.length)}</small></span>${icon('forward')}`)}
+    </section>`;
+  }
+  const tours = detail === 'tours';
+  const header = tours ? coursePicker() : pageHeading('LOCAL NOTES / FOOD & CAFÉS',t('food'),t('localFoodIntro'));
+  return header + localDirectory(tours);
 }
 
 function getRoute() {
@@ -628,7 +693,7 @@ function getRoute() {
 }
 
 function menuLinks() {
-  const tourCount = placesFor('tours').length;
+  const tourCount = sights.length;
   const entries = [
     ['home','home',t('home'),localize(['어보드 처음 화면','ABODE home page','ABODEのホーム画面','ABODE 首页','ABODE 首頁'])],
     ['rooms','photos',localize(['객실 둘러보기','Room gallery','客室ギャラリー','浏览客房','瀏覽客房']),localize(['공용 공간·객실·욕실 사진','Shared areas, rooms and bathrooms','共用スペース・客室・浴室の写真','公共空间、客房与浴室照片','公共空間、客房與浴室照片'])],
@@ -684,7 +749,8 @@ function render({ resetScroll = false, focus = false } = {}) {
   route = getRoute();
   if (route !== before) {
     placeQuery = '';
-    placeFilter = route.startsWith('local/') ? 'picks' : 'all';
+    placeFilter = 'all';
+    selectedCourse = route.startsWith('local/tours/') ? route.split('/')[2] : null;
   }
   const homeTitle = language === 'ko' ? '스테이 어보드 · STAY ABODE | 서울 서교동 숙소' : 'STAY ABODE | A stay in Seogyo, Seoul';
   renderChrome();
@@ -698,7 +764,7 @@ function render({ resetScroll = false, focus = false } = {}) {
   main.classList.toggle('internal', key !== 'home');
   const sectionId = sectionTargets[route] ?? facilityDevices.get(route)?.sectionTarget;
   const target = sectionId ? document.getElementById(sectionId) : null;
-  if (target) jumpToSection(target,focus);
+  if (target && !target.hidden) jumpToSection(target,focus);
   else {
     if (resetScroll) window.scrollTo({ top:0, behavior:'instant' });
     if (focus) {
@@ -751,11 +817,20 @@ function updateFilter(button, update) {
 
 function updatePlaceSearch(value) {
   placeQuery = value;
-  if (normalize(value) && placeFilter === 'picks') {
-    placeFilter = 'all';
-    document.querySelectorAll('[data-action="local-filter"]').forEach((item) => item.setAttribute('aria-pressed',item.dataset.value === 'all'));
-  }
-  document.querySelector('#places').innerHTML = placeCards(route.split('/')[1]);
+  const { count, html } = placeResults(route.startsWith('local/tours'));
+  document.querySelector('#place-count').textContent = count;
+  document.querySelector('#places').innerHTML = html;
+}
+
+function selectCourse(id, returnFocus = null) {
+  selectedCourse = id;
+  main.querySelectorAll('[data-action="day-course"]').forEach((button) =>
+    button.setAttribute('aria-expanded',button.dataset.value === id));
+  const panel = document.getElementById('local-course-detail');
+  panel.hidden = !id;
+  panel.innerHTML = id ? courseDetail(courseById.get(id)) : '';
+  const target = id ? panel : main.querySelector(`[data-action="day-course"][data-value="${returnFocus}"]`);
+  jumpToSection(target,true);
 }
 
 async function copyText(value, success, failure) {
@@ -826,8 +901,17 @@ document.addEventListener('click', (event) => {
       break;
     case 'local-filter':
       placeFilter = value;
-      updateFilter(button, () => { document.querySelector('#places').innerHTML = placeCards(route.split('/')[1]); });
+      updateFilter(button, () => updatePlaceSearch(placeQuery));
       break;
+    case 'day-course': selectCourse(selectedCourse === value ? null : value,value); break;
+    case 'course-close': selectCourse(null,value); break;
+    case 'course-directory': jumpToSection(document.getElementById('local-directory'),true); break;
+    case 'local-photo': {
+      const photo = localPhotos[value];
+      const alt = localize(photo.alt);
+      openPhotoViewer([{ id:photo.id,alt,description:alt }]);
+      break;
+    }
     case 'photo': {
       const items = visiblePhotos();
       openPhotoViewer(items,items.findIndex(({ id }) => id === value));
