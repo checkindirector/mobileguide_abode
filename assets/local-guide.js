@@ -10,7 +10,7 @@ export const routeCoordinates = {
   lucas:[37.555110,126.913857],
   'instant-udon':[37.554250,126.911150],
   'deep-blue':[37.555814,126.905658],
-  'salt-house':[37.556785,126.905674],
+  'salt-house':[37.556824,126.908236],
   okdongsik:[37.552610,126.914490],
   wooirak:[37.556441,126.905985],
   qs:[37.556303,126.906263],
@@ -49,7 +49,7 @@ const area = {
 };
 
 function destination(id,category,district,address,name,about,source,extras = {}) {
-  return { id,category,area:area[district],address,name,about,source,query:`${name[0]} ${address}`,...extras };
+  return { id,category,area:area[district],address,name,about,source,photo:id,query:`${name[0]} ${address}`,...extras };
 }
 
 export const dining = [
@@ -93,7 +93,7 @@ export const dining = [
     ['커피 리브레 연남점','Coffee Libre Yeonnam','コーヒーリブレ延南店','Coffee Libre 延南店','Coffee Libre 延南店'],
     ['연남동 골목에서 원두를 고르거나 커피 한 잔 쉬어가기 좋습니다.','Browse coffee beans or stop for a cup in a Yeonnam lane.','延南洞の路地で豆を選んだり、一杯休んだり。','在延南洞巷内挑选咖啡豆或喝杯咖啡。','在延南洞巷內挑選咖啡豆或喝杯咖啡。'],
     'https://m.coffeelibre.kr/shopinfo/shopinfo-read.html?board_no=3001&no=2436',{hours:'11:30–20:00',menu:['스페셜티 커피 · 원두','Specialty coffee · beans','スペシャルティコーヒー・豆','精品咖啡·咖啡豆','精品咖啡・咖啡豆']}),
-  destination('oreno','noodles','hapjeong',`${mapo} 독막로6길 14 2층`,
+  destination('oreno','noodles','hapjeong',`${mapo} 독막로8길 16 1층`,
     ['오레노라멘 합정 본점','Oreno Ramen Hapjeong','オレノラーメン合井本店','Oreno 拉面合井总店','Oreno 拉麵合井總店'],
     ['진한 닭 육수의 토리파이탄 라멘을 맛볼 수 있습니다.','Try ramen in a rich chicken broth.','濃厚な鶏白湯ラーメンが楽しめます。','可品尝浓郁鸡白汤拉面。','可品嚐濃郁雞白湯拉麵。'],
     `${michelin}/oreno-ramen`,{near:true,menu:['토리파이탄 라멘','Chicken paitan ramen','鶏白湯ラーメン','鸡白汤拉面','雞白湯拉麵']}),
@@ -131,7 +131,7 @@ export const sights = [
   destination('gyeongui','walk','yeonnam',`${mapo} 연남동 경의선숲길 일대`,
     ['경의선숲길 연남 구간','Gyeongui Line Forest Park · Yeonnam','京義線スッキル・延南','京义线森林公园·延南','京義線森林公園・延南'],
     ['옛 철길을 따라 이어지는 공원입니다. 연남동 골목 카페와 함께 둘러보세요.','Follow the former railway through Yeonnam and pause at a side-street café.','旧線路沿いの公園と延南洞の路地カフェを巡れます。','沿旧铁路散步，顺道看看延南洞巷内咖啡馆。','沿舊鐵路散步，順道看看延南洞巷內咖啡館。'],
-    `${seoul}/nature/경의선-숲길/KOP037160`,{photo:'gyeongui',near:true,query:'경의선숲길 연남동 구간'}),
+    `${seoul}/nature/경의선-숲길/KOP037160`,{near:true,query:'경의선숲길 연남동 구간'}),
   destination('seonyudo','scenery','yeongdeungpo','서울 영등포구 선유로 343',
     ['선유도공원','Seonyudo Park','仙遊島公園','仙游岛公园','仙遊島公園'],
     ['옛 정수장의 수조와 콘크리트 구조물을 살린 한강의 섬 정원입니다.','An island park that preserves structures from a former water treatment plant.','旧浄水場の設備を生かした漢江の島の公園です。','保留旧净水厂结构的汉江岛屿公园。','保留舊淨水廠結構的漢江島嶼公園。'],
@@ -147,7 +147,7 @@ export const sights = [
   destination('palace','history','jongno',`${jongno} 사직로 161`,
     ['경복궁','Gyeongbokgung Palace','景福宮','景福宫','景福宮'],
     ['광화문 안에서 조선 왕궁의 전각과 마당을 차례로 둘러보세요.','Enter through Gwanghwamun to explore the halls and courtyards of the Joseon palace.','光化門から入って朝鮮王朝の宮殿と中庭を巡れます。','由光化门进入，依次参观朝鲜王宫的殿阁与庭院。','由光化門進入，依次參觀朝鮮王宮的殿閣與庭院。'],
-    'https://royal.khs.go.kr/ROYAL/contents/R702000000.do',{photo:'palace'}),
+    'https://royal.khs.go.kr/ROYAL/contents/R702000000.do'),
   destination('bukchon','history','jongno',`${jongno} 북촌로11길 일대`,
     ['북촌한옥마을','Bukchon Hanok Village','北村韓屋村','北村韩屋村','北村韓屋村'],
     ['사람이 생활하는 주거 골목입니다. 조용히 걸으며 현장 방문 시간 안내를 확인해 주세요.','This is a residential neighborhood. Walk quietly and check posted visitor hours.','生活の場でもあります。静かに歩き、現地の見学時間を確認してください。','这里也是居民区，请安静通行并查看现场访问时段。','這裡也是居民區，請安靜通行並查看現場訪問時段。'],
@@ -167,18 +167,47 @@ export const sights = [
   destination('ddp','culture','dongdaemun','서울 중구 을지로 281',
     ['동대문디자인플라자','Dongdaemun Design Plaza','東大門デザインプラザ','东大门设计广场','東大門設計廣場'],
     ['곡선형 외관을 둘러보고, 관심 있는 디자인 전시가 있는지 확인해 보세요.','Walk around the curved exterior and check the current design exhibitions.','曲線を描く外観を巡り、開催中のデザイン展を確認できます。','逛逛曲线外观，并查看当前的设计展览。','逛逛曲線外觀，並查看當前的設計展覽。'],
-    'https://ddp.or.kr/',{photo:'ddp'}),
+    'https://ddp.or.kr/'),
 ];
 
-export const localPhotos = {
-  gyeongui:{id:'local-guide-gyeongui',alt:['경의선숲길','Gyeongui Line Forest Park','京義線スッキル','京义线森林公园','京義線森林公園']},
-  palace:{id:'local-guide-palace',alt:['경복궁 근정전','Geunjeongjeon at Gyeongbokgung','景福宮 勤政殿','景福宫勤政殿','景福宮勤政殿']},
-  ddp:{id:'local-guide-ddp',alt:['동대문디자인플라자 야경','Dongdaemun Design Plaza at night','東大門デザインプラザの夜景','东大门设计广场夜景','東大門設計廣場夜景']},
-  hangang:{id:'local-guide-hangang',alt:['서울 한강 풍경','The Han River in Seoul','ソウルの漢江','首尔汉江风景','首爾漢江風景']},
+const archive = 'https://archive.visitseoul.net/ko/contents';
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+const kogl = { license:'KOGL 1',terms:'https://www.kogl.or.kr/info/licenseType1.do' };
+const cc = (version) => ({ license:`CC BY-SA ${version}`,terms:`https://creativecommons.org/licenses/by-sa/${version}/` });
+const photoOrigins = {
+  lucas:{ url:'https://polle.com/maindish1/posts/615', by:'maindish1 · Polle' },
+  'instant-udon':{ by:'한국관광공사' },
+  'deep-blue':{ by:'Deep Blue Lake Coffee & Roasters' },
+  'salt-house':{ url:'https://food.lovizu.com/posts/ttogan-mangwon-sogeumjip-deli/', by:'소금집델리 망원 · 네이버 플레이스 업체 사진' },
+  okdongsik:{ by:'MICHELIN Guide' },
+  wooirak:{ by:'Visit Seoul · 서울관광재단' },
+  qs:{ by:'Visit Seoul · 서울관광재단' },
+  kyodaiya:{ by:'MICHELIN Guide' },
+  anthracite:{ by:'Anthracite Coffee' },
+  libre:{ by:'Coffee Libre' },
+  oreno:{ by:'MICHELIN Guide' },
+  'mangwon-market':{ url:`${archive}/ARP003zw1`,by:'서울관광재단',...kogl },
+  mangridan:{ url:`${archive}/ARP003zk1`,by:'서울관광재단',...kogl },
+  'mangwon-river':{ by:'한국관광공사' },
+  battleship:{ url:`${commons}ROKS_Seoul_(FF-952)_at_Seoul_Battleship_Park.jpg`,by:'Mztourist',...cc('4.0') },
+  jeoldusan:{ by:'한국관광공사' },
+  sangsang:{ url:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96076',by:'한국관광공사' },
+  'hongdae-street':{ by:'Visit Seoul · 서울관광재단' },
+  gyeongui:{ by:'Visit Seoul · 서울관광재단' },
+  seonyudo:{ url:`${commons}Seonyudo_Park.jpg`,by:'travel oriented',...cc('2.0') },
+  'oil-tank':{ url:`${commons}Oil-tank-culture-park.jpg`,by:'Mvcervi',...cc('4.0') },
+  haneul:{ url:`${commons}Grasslands_at_Haneul_Park_in_Seoul.jpg`,by:'Ethan Doyle White',...cc('4.0') },
+  bukchon:{ url:`${commons}Bukchon-ro_11-gil_street_with_hanok_houses_at_sunrise_in_Bukchon_Hanok_Village_Seoul.jpg`,by:'Basile Morin',...cc('4.0') },
+  cheonggye:{ url:'https://data.si.re.kr/photo/05w09003dc8000',by:'서울연구데이터서비스',...kogl },
 };
 
+const existingPhotoIds = { palace:'local-guide-palace',ddp:'local-guide-ddp' };
+export const localPhotos = Object.fromEntries([...dining,...sights].map(({ id,name,source }) => [
+  id,{ id:existingPhotoIds[id] ?? `local-spot-${id}`,alt:name,source,...photoOrigins[id] },
+]));
+
 export const courses = [
-  { id:'mangwon-river-walk', photo:'hangang', mode:'walking', access:'10–15', legs:['15–25','10–15'],
+  { id:'mangwon-river-walk', photo:'mangwon-river', mode:'walking', access:'10–15', legs:['15–25','10–15'],
     title:['망원시장과 한강','Mangwon Market & the Han River','望遠市場と漢江','望远市场与汉江','望遠市場與漢江'],
     stops:['mangwon-market','mangwon-river','battleship'] },
   { id:'hongdae-yeonnam', photo:'gyeongui', mode:'walking', access:'15–25', legs:['5–10','10–15'],

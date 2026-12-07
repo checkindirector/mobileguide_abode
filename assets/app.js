@@ -577,8 +577,18 @@ function localDirections(from, to, mode = 'walking') {
 function localPhoto(key, { zoomable = false, eager = false } = {}) {
   const photo = localPhotos[key];
   const alt = localize(photo.alt);
-  if (!zoomable) return `<img class="local-scene-${key}" src="${imagePath(photo.id)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  if (!zoomable) return `<img src="${imagePath(photo.id)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
   return `<button type="button" class="local-photo" data-action="local-photo" data-value="${key}" aria-label="${t('enlarge')} · ${alt}">${image(photo.id,'',alt)}<span>${icon('expand')}</span></button>`;
+}
+
+function localPhotoCredits() {
+  const credits = Object.values(localPhotos).filter(({ terms }) => terms);
+  return `<details class="local-photo-credits"><summary>${t('siteInfo')}</summary>
+    <h3>${t('photoCredits')}</h3><p>${t('photoEdits')}</p>
+    <ul>${credits.map(({ alt,by,url,source,license,terms }) =>
+      `<li>${external(url ?? source,`${localize(alt)} · ${by}`,'')} · ${external(terms,license,'')}</li>`
+    ).join('')}</ul>
+  </details>`;
 }
 
 function nearbyPreview(detail) {
@@ -590,7 +600,7 @@ function nearbyPreview(detail) {
   return `<section class="nearby-preview neighborhood-${detail}" aria-labelledby="home-nearby-${detail}">
     <p class="eyebrow" lang="en">${tours ? 'NEARBY TOURS' : 'NEARBY PICKS'}</p><h2 id="home-nearby-${detail}">${title}</h2>
     <div class="nearby-list">${picks.map((item) => `<a class="nearby-card" href="${href}/${item.id}">
-      <span class="nearby-card-media">${item.photo ? localPhoto(item.photo) : icon(item.category === 'cafes' ? 'kettle' : 'food')}</span>
+      <span class="nearby-card-media">${localPhoto(item.photo)}</span>
       <span class="nearby-card-copy"><small>${tours ? courseArea(item) : localize(item.area)}</small><strong>${localize(tours ? item.title : item.name)}</strong><span class="nearby-card-description">${tours ? `${courseMode(item.mode)} · ${routeMinutes(item.access)}` : localize(item.menu)}</span></span>
       ${icon('forward')}
     </a>`).join('')}</div>
@@ -616,7 +626,7 @@ function placeCard(place, index) {
   return `<article class="local-place" id="place-${place.id}" tabindex="-1">
     <div class="local-place-overline"><span><span aria-hidden="true">${formatNumber(index + 1)} / </span>${localize(place.area)}</span><span>${t(place.category)}</span></div>
     <h3>${name}</h3>${secondaryName !== name ? `<p class="local-place-subtitle" lang="${language === 'ko' ? 'en' : 'ko'}">${secondaryName}</p>` : ''}
-    ${place.photo ? localPhoto(place.photo,{ zoomable:true }) : ''}
+    ${localPhoto(place.photo,{ zoomable:true })}
     ${place.menu ? `<p class="local-place-menu">${localize(place.menu)}</p>` : ''}
     <p class="body-copy">${localize(place.about)}</p>
     <div class="local-map-actions">${external(naver(place.query),t('naver'))}${external(localDirections(abodePoint,place,place.near ? 'walking' : 'transit'),t('fromAbode'))}</div>
@@ -640,6 +650,7 @@ function courseDetail(course) {
       const previous = sightById.get(course.stops[index - 1]);
       return `<li>${previous ? `<p class="local-course-leg">${external(localDirections(previous,place),`${courseMode('walking')} · ${routeMinutes(course.legs[index - 1])}`,'text-link')}</p>` : ''}
         <div class="local-stop"><span aria-hidden="true">${formatNumber(index+1)}</span><div><h4>${localize(place.name)}</h4>
+        ${localPhoto(place.photo,{ zoomable:true })}
         <p>${localize(place.about)}</p>${external(naver(place.query),`${t('naver')}${icon('forward')}`,'text-link')}</div></div></li>`;
     }).join('')}</ol>
     <div class="local-course-actions">${action('local-photo',`${icon('expand')} ${t('coursePhoto')}`,'button button-outline',course.photo)}${action('course-close',t('otherCourse'),'button button-outline',course.id)}</div>
@@ -728,7 +739,8 @@ function renderChrome() {
   menu.innerHTML = `<div class="drawer-inner"><div class="drawer-header"><h2 id="menu-label" class="visually-hidden">${t('menu')}</h2><div class="drawer-brand">${brandMark}</div>${iconAction('close-menu','close',t('menuClose'),'icon-button drawer-close')}</div><nav aria-label="${t('menu')}">${menuLinks()}</nav><div class="drawer-footer"><strong>STAY ABODE</strong><small>SEOUL · SEOGYO</small></div></div>`;
   helpTrigger.innerHTML = `${icon('message')}<span>${t('helpTitle')}</span>`;
   helpTrigger.hidden = false;
-  helpPanel.innerHTML = `<div class="help-panel-inner"><div class="help-panel-head"><h2 id="help-title">${t('helpTitle')}</h2>${iconAction('close-help','close',t('close'),'icon-button')}</div>${helpForm('dialog-help-query')}</div>`;
+  const credits = route === 'home' || route.startsWith('local') ? localPhotoCredits() : '';
+  helpPanel.innerHTML = `<div class="help-panel-inner"><div class="help-panel-head"><h2 id="help-title">${t('helpTitle')}</h2>${iconAction('close-help','close',t('close'),'icon-button')}</div>${helpForm('dialog-help-query')}${credits}</div>`;
   lightbox.setAttribute('aria-label',t('enlarge'));
 }
 

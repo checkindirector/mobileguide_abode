@@ -190,8 +190,6 @@ main:focus { outline: 0; }
 .nearby-card-media { position: relative; display: block; min-width: 0; overflow: hidden; background: var(--sand); }
 .nearby-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .neighborhood-tours .nearby-card-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#160f122e,#160f129e); }
-.neighborhood-food .nearby-card-media:has(> svg) { display: grid; place-items: center; color: var(--journal-umber); }
-.neighborhood-food .nearby-card-media > svg { width: 49px; height: 49px; stroke-width: 1.2; }
 .nearby-card-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: 16px 36px 17px 14px; }
 .nearby-card-copy small { color: var(--muted); font-size: 11px; font-weight: 800; line-height: 1.2; }
 .nearby-card-copy strong { margin-top: 7px; font-size: 17px; font-weight: 800; line-height: 1.3; }
@@ -507,7 +505,6 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .local-course-choices button { display: grid; align-content: start; padding: 0; overflow: hidden; text-align: left; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
 .local-course-choices button[aria-expanded="true"] { border-color: var(--journal-umber); background: var(--sand); box-shadow: inset 0 -2px var(--journal-umber); }
 .local-course-choices img { aspect-ratio: 1.72; object-fit: cover; background: var(--sand); }
-.local-course-choices .local-scene-hangang, .nearby-card-media .local-scene-hangang { object-position: center 81%; }
 .local-course-choices button > span { display: grid; grid-template-columns: minmax(0,1fr) 15px; align-items: start; gap: 3px 5px; padding: 8px; }
 .local-course-choices strong { font-size: 14px; line-height: 1.3; font-weight: 750; word-break: keep-all; overflow-wrap: anywhere; }
 .local-course-choices small { color: var(--muted); font-size: 12px; font-weight: 550; line-height: 1.35; }
@@ -525,9 +522,17 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .local-stop { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 8px; padding-top: 8px; }
 .local-stop > span { display: grid; place-items: center; align-self: start; min-height: 28px; background: var(--sand); color: var(--journal-umber); font-size: 12px; line-height: 1; }
 .local-stop h4 { margin: 0; font-size: 16px; line-height: 1.4; }
-.local-stop p { margin-top: 4px; font-size: 14px; font-weight: 500; }
+.local-stop .local-photo { margin-top: 7px; }
+.local-stop .local-photo img { aspect-ratio: 1.7; }
+.local-stop p { margin-top: 8px; font-size: 14px; font-weight: 500; }
 .local-stop a, .local-course-leg a { gap: 5px; padding: 0; color: var(--journal-umber); }
 .local-course-leg { margin-left: 40px; }
+.local-photo-credits { margin-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.local-photo-credits summary { padding-block: 12px; cursor: pointer; }
+.local-photo-credits h3 { margin-bottom: 5px; font-size: 15px; }
+.local-photo-credits ul { margin: 7px 0 0; padding-left: 18px; }
+.local-photo-credits li + li { margin-top: 6px; }
+.local-photo-credits a { text-decoration: underline; text-underline-offset: 2px; }
 
 dialog { margin: auto; color: var(--ink); padding: 0; border: 0; }
 dialog::backdrop { background: #17130e92; }
