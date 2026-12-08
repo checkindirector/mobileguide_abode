@@ -150,9 +150,31 @@ function guideLinks() {
   return `<div class="guide-rows">${guides.map((item) => `<a href="#guide/${item.id}" class="guide-row"><span class="guide-icon">${icon(item.icon)}</span><span class="item-copy"><strong>${localize(item.title)}</strong><small>${localize(item.hint)}</small></span>${icon('right')}</a>`).join('')}</div>`;
 }
 
+function parkingDetails({ showMaps = false } = {}) {
+  const maps = showMaps ? `<div class="parking-maps" role="group" aria-label="${t('parkingMap')}">
+    ${external(naver(parkingInfo.address),t('naver'))}
+    ${external(google(parkingInfo.point),t('google'))}
+  </div>` : '';
+  const fees = showMaps ? `<div class="parking-links">${external(parkingInfo.feesUrl,t('parkingFees'),'text-link')}</div>` : '';
+  return `<p class="body-copy">${localize(parkingInfo.onsite)}</p>
+    <div class="parking-photos">${parkingInfo.photos.map(({ id,alt },index) =>
+      `<button type="button" data-action="parking-photo" data-value="${index}" aria-label="${t('enlarge')} · ${localize(alt)}">${image(id,'',localize(alt))}<span>${icon('expand')}</span></button>`
+    ).join('')}</div>
+    <div class="parking-street">
+      <h3>${t('parkingPublic')}</h3>
+      <p class="body-copy">${localize(parkingInfo.fallback)}</p>
+      <p class="parking-address" lang="ko">${icon('pin')}${parkingInfo.address}</p>
+      ${maps}
+      <strong>${localize(parkingInfo.rate)}</strong>
+      <p class="body-copy">${localize(parkingInfo.note)}</p>
+      ${fees}
+    </div>`;
+}
+
 function faqBlock() {
   return `<section class="section faq" aria-labelledby="faq-title"><p class="eyebrow">BEFORE YOUR STAY</p><h2 id="faq-title">${t('faq')}</h2><div class="faq-items">${faq.map(({ question,route,answer }) => {
-    return `<details><summary>${localize(question)}${icon('down')}</summary><p class="body-copy">${localize(answer)}</p>${link(`#${route}`,t('guideMore'),'text-link')}</details>`;
+    const body = route === 'location/parking' ? parkingDetails() : `<p class="body-copy">${localize(answer)}</p>`;
+    return `<details><summary>${localize(question)}${icon('down')}</summary>${body}${link(`#${route}`,t('guideMore'),'text-link')}</details>`;
   }).join('')}</div></section>`;
 }
 
@@ -227,9 +249,9 @@ function home() {
   </section>
   ${roomsEditorial()}
   ${arrivalEditorial()}
-  <div class="home-neighborhood">${nearbyPreview('food')}${nearbyPreview('tours')}</div>
   ${faqBlock()}
   <section class="section guide-teaser">${sectionHeading('GUEST GUIDE',t('know'))}${guideLinks()}</section>
+  <div class="home-neighborhood">${nearbyPreview('food')}${nearbyPreview('tours')}</div>
   ${bookingBlock()}`;
 }
 
@@ -361,22 +383,7 @@ function locationPage(detail) {
     <div class="map-actions">${external(buildingMaps.naver,t('naver'))}${external(buildingMaps.google,t('google'))}${action('copy-address',`${icon('copy')}${t('copy')}`,'button button-cream')}</div>
     <article class="information parking-info" id="parking" aria-labelledby="parking-title" tabindex="-1">
       <h2 id="parking-title">${icon('car')}${t('parkingHeading')}</h2>
-      <p class="body-copy">${localize(parkingInfo.onsite)}</p>
-      <div class="parking-photos">${parkingInfo.photos.map(({ id,alt },index) =>
-        `<button type="button" data-action="parking-photo" data-value="${index}" aria-label="${t('enlarge')} · ${localize(alt)}">${image(id,'',localize(alt))}<span>${icon('expand')}</span></button>`
-      ).join('')}</div>
-      <div class="parking-street">
-        <h3>${t('parkingPublic')}</h3>
-        <p class="body-copy">${localize(parkingInfo.fallback)}</p>
-        <p class="parking-address" lang="ko">${icon('pin')}${parkingInfo.address}</p>
-        <div class="parking-maps" role="group" aria-label="${t('parkingMap')}">
-          ${external(naver(parkingInfo.address),t('naver'))}
-          ${external(google(parkingInfo.point),t('google'))}
-        </div>
-        <strong>${localize(parkingInfo.rate)}</strong>
-        <p class="body-copy">${localize(parkingInfo.note)}</p>
-        <div class="parking-links">${external(parkingInfo.feesUrl,t('parkingFees'),'text-link')}</div>
-      </div>
+      ${parkingDetails({ showMaps:true })}
     </article>
     <article class="information">
       ${sectionHeading('ENTRANCE',t('entrance'),localize(arrival.entrance))}

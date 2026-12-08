@@ -181,7 +181,7 @@ main:focus { outline: 0; }
 .home-arrival-photos .property-photo:last-child { margin-top: 0; }
 .home-arrival-photos img { height: clamp(116px,36vw,160px); object-position: 50% 64%; border-radius: 9px; }
 .room-preview-all:hover, .nearby-all:hover, .address-card-maps a:hover, .airport-access-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.home-neighborhood { padding: 18px 22px 0; }
+.home-neighborhood { padding: 0 22px 48px; }
 .nearby-preview .eyebrow { margin: 0 0 9px; color: var(--muted); font-weight: 900; }
 .nearby-preview h2 { margin: 0 0 16px; font-size: 29px; font-weight: 800; line-height: 1.2; }
 .neighborhood-tours { margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--line); }
@@ -460,14 +460,17 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .networks strong { font-size: 16px; font-weight: 700; line-height: 1.35; }
 .networks button { min-height: 44px; padding-inline: 9px; }
 .faq { border-top: 1px solid var(--line); }
+.location-teaser + .faq { margin-top: 18px; padding-block: 36px 0; }
 .faq h2 { font-size: 24px; font-weight: 700; line-height: 1.35; }
 .faq .eyebrow { font-size: 14px; font-weight: 500; line-height: 1.75; }
 .faq-items { border-top: 1px solid var(--line); margin-top: 21px; }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 59px; padding: 8px 0; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1.65; list-style: none; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 59px; padding: 8px 0; cursor: pointer; color: #141414; font-size: 16px; font-weight: 800; font-synthesis-weight: auto; line-height: 1.5; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq details[open] summary svg { transform: rotate(180deg); }
-.faq .body-copy { margin-top: 0; font-size: 14px; line-height: 1.75; }
+.faq .body-copy { margin-top: 0; color: #434343; font-size: 14px; font-weight: 500; line-height: 1.75; }
+.faq .parking-street .body-copy { margin-top: 6px; }
+.faq .parking-address { margin-block: 10px 0; }
 .faq .text-link { margin-bottom: 4px; padding-left: 0; }
 .text-link { text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding-inline: 5px; font-size: 13px; font-weight: 700; }
 .local-entries a { display: grid; grid-template-columns: 26px minmax(0,1fr) 21px; align-items: center; gap: 13px; min-height: 76px; padding: 12px 1px; border-top: 1px solid var(--line); }
