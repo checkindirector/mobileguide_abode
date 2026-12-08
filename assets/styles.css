@@ -408,6 +408,25 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .facility-detail .device-step-index { width: 22px; height: 22px; margin-top: 1px; font-size: 12px; }
 .facility-detail .device-control { margin-bottom: 2px; font-size: 13px; font-weight: 650; }
 :lang(ko) :is(.facility-tabs, .facility-tile-copy) { word-break: keep-all; overflow-wrap: anywhere; }
+.checkin-heading { padding-block: 10px 12px; }
+.checkin-heading h1 { font-size: clamp(30px, 8.6vw, 40px); }
+.checkin-guide { --tab-top: calc(var(--topbar) + env(safe-area-inset-top, 0px)); }
+.checkin-tabs {
+  position: sticky; top: var(--tab-top); z-index: 3; display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr)); padding-block: 9px 12px; background: var(--paper);
+}
+.checkin-tabs [role="tab"] {
+  display: grid; justify-items: center; align-content: center; gap: 5px;
+  min-height: 66px; padding: 8px 3px; border-bottom: 2px solid #D8CCBA;
+  color: var(--journal-umber); background: var(--sand); text-align: center;
+  font-size: clamp(13px, 3.75vw, 15px); font-weight: 600; line-height: 1.3; word-break: keep-all;
+}
+.checkin-tabs [role="tab"] + [role="tab"] { border-left: 1px solid var(--paper); }
+.checkin-tabs [aria-selected="true"] { background: var(--ink); color: var(--paper); border-bottom-color: var(--oak); font-weight: 700; }
+.checkin-tabs [role="tab"]:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.checkin-guide [role="tabpanel"] { padding-top: 7px; }
+.checkin-guide [role="tabpanel"] > :first-child { margin-top: 0; }
+.checkin-guide .guide-detail h2[id], .checkin-guide [role="tabpanel"] :focus-visible { scroll-margin-top: calc(var(--tab-top) + 100px); }
 .guide-timing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-bottom: 18px; background: var(--line); border: 1px solid var(--line); }
 .guide-timing a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding: 11px 14px; background: var(--sand); }
 .guide-timing a:focus-visible { outline-offset: -3px; }

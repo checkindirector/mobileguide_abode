@@ -67,7 +67,7 @@ const sectionTargets = {
   ...Object.fromEntries(dining.map(({ id }) => [`local/food/${id}`,`place-${id}`])),
   ...Object.fromEntries(courses.map(({ id }) => [`local/tours/${id}`,'local-course-detail'])),
 };
-const extraRoutes = ['location/airport', ...Object.keys(sectionTargets), 'local/food', 'local/tours'];
+const extraRoutes = ['location/airport', 'guide/check-in/parking', 'guide/check-in/location', ...Object.keys(sectionTargets), 'local/food', 'local/tours'];
 const main = document.querySelector('#main');
 const menu = document.querySelector('#menu');
 const lightbox = document.querySelector('#lightbox');
@@ -347,7 +347,14 @@ function airportTaxi(title, stand, abodeMap, minutes) {
   </div>`;
 }
 
-function locationPage(detail) {
+function parkingArticle() {
+  return `<article class="information parking-info" id="parking" aria-labelledby="parking-title" tabindex="-1">
+    <h2 id="parking-title">${icon('car')}${t('parkingHeading')}</h2>
+    ${parkingDetails({ showMaps:true })}
+  </article>`;
+}
+
+function locationPage(detail, embedded = false) {
   const station = (name) => external(walking(name,address),name === '망원역' ? localize(['망원역 도보 경로','Walk from Mangwon','望遠駅からの徒歩ルート','从望远站步行','從望遠站步行']) : localize(['합정역 도보 경로','Walk from Hapjeong','合井駅からの徒歩ルート','从合井站步行','從合井站步行']));
   const trainLink = external(timetable,t('train'));
   const { incheonHint, trainTitle, dayBusTitle, nightBusTitle } = airportGuide;
@@ -374,21 +381,16 @@ function locationPage(detail) {
     + airportTaxi(airportGuide.incheonTaxiTitle,'https://www.airport.kr/ap_ko/987/subview.do',abodeMap,airportGuide.incheonTaxiMinutes);
   const gimpo = airportTransport(trainTitle,airportGuide.arrivalTrain,railFrom('050',t('train')) + station('합정역'))
     + airportTaxi(airportGuide.taxiTitle,'https://www.airport.co.kr/gimpo/cms/frCon/index.do?CONTENTS_NO=5&amp;MENU_ID=1290',abodeMap);
-  return `<header class="page-heading location-heading">
+  const maps = `<div class="map-actions">${external(buildingMaps.naver,t('naver'))}${external(buildingMaps.google,t('google'))}${action('copy-address',`${icon('copy')}${t('copy')}`,'button button-cream')}</div>`;
+  const heading = `<header class="page-heading location-heading">
     <p class="eyebrow" lang="en">GETTING HERE</p>
     <h1><span class="location-heading-area">${t('locationHeading')}</span> <span class="location-heading-name"><span lang="en">ABODE</span> <small lang="ko">어보드</small></span></h1>
     <p class="body-copy">${t('addresses')}</p>
-  </header>
-  <section class="section content-section">
-    <div class="map-actions">${external(buildingMaps.naver,t('naver'))}${external(buildingMaps.google,t('google'))}${action('copy-address',`${icon('copy')}${t('copy')}`,'button button-cream')}</div>
-    <article class="information parking-info" id="parking" aria-labelledby="parking-title" tabindex="-1">
-      <h2 id="parking-title">${icon('car')}${t('parkingHeading')}</h2>
-      ${parkingDetails({ showMaps:true })}
-    </article>
-    <article class="information">
+  </header>`;
+  const directions = `<article class="information">
       ${sectionHeading('ENTRANCE',t('entrance'),localize(arrival.entrance))}
       <div class="arrival-photos">${propertyPhoto('facade')}${propertyPhoto('entrance')}</div>
-      ${link('#guide/check-in',t('checkin'),'text-link')}
+      ${embedded ? '' : link('#guide/check-in',t('checkin'),'text-link')}
     </article>
     ${disclosure(t('subway'),localize(arrival.subwayShort),transportBody(arrival.subway,station('망원역') + station('합정역')),true)}
     <section class="airport-arrivals airport-guide" id="airport-arrivals" aria-labelledby="airport-arrivals-title" tabindex="-1">
@@ -397,8 +399,9 @@ function locationPage(detail) {
       ${airportArrivalCard(t('incheon'),airportGuide.incheonChoices,incheon)}
       ${airportArrivalCard(t('gimpo'),airportGuide.gimpoChoices,gimpo)}
     </section>
-    <div class="map-actions">${link('#location/airport',t('airportReturn'),'button button-outline')}</div>
-  </section>`;
+    <div class="map-actions">${link('#location/airport',t('airportReturn'),'button button-outline')}</div>`;
+  if (embedded) return `<p class="body-copy">${t('addresses')}</p>${maps}${directions}`;
+  return `${heading}<section class="section content-section">${maps}${parkingArticle()}${directions}</section>`;
 }
 
 function guideArticle({ title,text,steps,image: id,anchor }) {
@@ -559,6 +562,31 @@ function appliancePage(guide) {
   </div>`;
 }
 
+function checkinPage(item, section) {
+  const tabs = [
+    ['stay','key',localize(['입·퇴실 안내','Check-in/out','入退室','入住与退房','入住與退房'])],
+    ['parking','car',t('parking')],
+    ['location','pin',t('location')],
+  ];
+  const active = section === 'parking' || section === 'location' ? section : 'stay';
+  const title = localize(item.title);
+  const content = active === 'parking' ? parkingArticle() : active === 'location' ? locationPage('',true) :
+    `<nav class="guide-timing" aria-label="${title}">
+      <a href="#guide/check-in/arrival"><span>${t('checkin')}</span><strong>16:00</strong>${icon('down')}</a>
+      <a href="#guide/check-in/checkout"><span>${t('checkout')}</span><strong>11:00</strong>${icon('down')}</a>
+    </nav>${item.items.map(guideArticle).join('')}`;
+  return `<header class="page-heading checkin-heading">
+    ${link('#guide',`${icon('left')}${t('backToGuide')}`,'facility-back')}
+    <h1>${title}</h1>
+  </header>
+  <section class="section content-section checkin-guide">
+    <div class="checkin-tabs" role="tablist" aria-label="${title}">
+      ${tabs.map(([id,symbol,label]) => `<a role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${id === active}" tabindex="${id === active ? 0 : -1}" href="#guide/check-in${id === 'stay' ? '' : '/' + id}">${icon(symbol)}${label}</a>`).join('')}
+    </div>
+    ${tabs.map(([id]) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" ${id === active ? 'tabindex="0"' : 'hidden'}>${id === active ? content : ''}</div>`).join('')}
+  </section>`;
+}
+
 function guidePage(detail) {
   const [guideId] = detail.split('/');
   const item = guides.find(({ id }) => id === guideId);
@@ -566,17 +594,12 @@ function guidePage(detail) {
     return `${pageHeading('GUEST GUIDE',t('guide'),t('guideIntro'))}<section class="section content-section">${guideLinks()}<article class="information"><h2>${t('help')}</h2><p class="body-copy">${localize(arrival.help)}</p></article></section>`;
   }
   if (item.id === 'facilities') return appliancePage(item);
-  const checkin = item.id === 'check-in';
-  const quickTimes = `<nav class="guide-timing" aria-label="${localize(item.title)}">
-    <a href="#guide/check-in/arrival"><span>${t('checkin')}</span><strong>16:00</strong>${icon('down')}</a>
-    <a href="#guide/check-in/checkout"><span>${t('checkout')}</span><strong>11:00</strong>${icon('down')}</a>
-  </nav>`;
+  if (item.id === 'check-in') return checkinPage(item,detail.split('/')[1]);
   const networks = `<p class="wifi-password-note"><strong>${localize(wifiPasswordNotice.title)}</strong> ${localize(wifiPasswordNotice.text)}</p>
     <ul class="networks">${wifiNetworks.map((name) => `<li><strong>${name}</strong><button class="button button-cream" type="button" data-action="copy-network" data-value="${name}" aria-label="${t('copyNetwork')} · ${name}">${icon('copy')}${t('copyNetwork')}</button></li>`).join('')}</ul>`;
-  return `${pageHeading('GUEST GUIDE',localize(item.title),checkin ? '' : localize(item.lead))}<section class="section content-section">
-    ${checkin ? quickTimes : ''}${item.id === 'wifi' ? networks : ''}
+  return `${pageHeading('GUEST GUIDE',localize(item.title),localize(item.lead))}<section class="section content-section">
+    ${item.id === 'wifi' ? networks : ''}
     ${item.id === 'laundry' ? deviceIndex(item.items) + item.items.map(deviceArticle).join('') : item.items.map(guideArticle).join('')}
-    ${checkin ? `<div class="map-actions">${link('#location/parking',t('parking'),'button button-outline')}${link('#location',t('location'),'button button-outline')}</div>` : ''}
     ${link('#guide',t('backToGuide'),'button button-outline')}
   </section>`;
 }
@@ -807,7 +830,8 @@ function render({ resetScroll = false, focus = false } = {}) {
       const returnDevice = facilityDevices.get(before)?.device;
       const returnTile = returnDevice ? document.getElementById(`facility-link-${returnDevice.id}`) : null;
       const activeArea = main.querySelector('.facility-tabs [aria-current="page"]');
-      (returnTile ?? activeArea ?? main).focus({ preventScroll:true });
+      const activeTab = main.querySelector('.checkin-tabs [aria-selected="true"]');
+      (returnTile ?? activeArea ?? activeTab ?? main).focus({ preventScroll:true });
     }
   }
   updateTopbar();
@@ -1003,6 +1027,15 @@ document.addEventListener('change', (event) => {
 menu.addEventListener('close', () => document.querySelector('.menu-trigger').setAttribute('aria-expanded','false'));
 
 document.addEventListener('keydown', (event) => {
+  const tab = event.target.closest('.checkin-tabs [role="tab"]');
+  if (tab && ['ArrowLeft','ArrowRight','Home','End',' '].includes(event.key)) {
+    event.preventDefault();
+    const tabs = [...tab.parentElement.children];
+    const next = { ArrowLeft:-1, ArrowRight:1, ' ':0 }[event.key];
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (tabs.indexOf(tab) + next + tabs.length) % tabs.length;
+    tabs[index].click();
+    return;
+  }
   if (event.key === 'Escape' && languagePicker.open) {
     languagePicker.open = false;
     languagePicker.querySelector('summary').focus();
