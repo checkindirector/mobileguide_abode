@@ -1,5 +1,6 @@
 import { airportBus, airportGuide, arrival, address, booking, cover, nightBus, photoRooms, photos, rooms, timetable } from './content.js';
 import { directPanelLabels } from './equipment-labels.js';
+import { renderLocalEvents } from './event-cards.js';
 import { applianceItems } from './equipment.js';
 import { applianceAreas, helpTopics, matchHelp, normalize } from './guest-tools.js';
 import { label, languages, translate } from './i18n.js';
@@ -244,6 +245,15 @@ function home() {
   </section>
   <section class="section quick-help" id="quick-help">${sectionHeading('STAY HELP',t('quickHelp'))}${helpForm('home-help-query')}</section>
   <section class="section essentials">${sectionHeading('STAY ESSENTIALS',t('essentials'))}${quickLinks()}</section>
+  <section class="section local-events" id="localEvents" aria-labelledby="localEventsTitle" tabindex="-1" hidden>
+    <header class="events-heading">
+      <div><p class="eyebrow" lang="en">WHAT’S ON</p><h2 id="localEventsTitle"></h2></div>
+      <div class="events-nav">
+        <button type="button">${icon('left')}</button><span class="events-count" aria-live="polite" aria-atomic="true"></span><button type="button">${icon('right')}</button>
+      </div>
+    </header>
+    <div class="events-deck"></div>
+  </section>
   <section class="section intro" id="intro">
     <header class="editorial-heading">${sectionHeading('ABODE JOURNAL',t('introTitle'),t('introText'))}</header>
   </section>
@@ -816,12 +826,15 @@ function render({ resetScroll = false, focus = false } = {}) {
   const pages = { home, rooms:roomsPage, location:locationPage, guide:guidePage, local:localPage, booking:() => bookingBlock(true) + faqBlock() };
   const [key,...segments] = route.split('/');
   main.dataset.page = route;
+  const selectedEvent = main.querySelector('.event-card[aria-current="true"]')?.dataset.event;
   main.innerHTML = pages[key](segments.join('/')) + siteFooter();
+  if (key === 'home') renderLocalEvents(language, icon, selectedEvent);
   document.title = route === 'home' ? homeTitle : `${main.querySelector('h1').textContent.replace(/\s+/g,' ')} · STAY ABODE`;
   const search = document.querySelector('#place-query');
   if (search) search.value = placeQuery;
   main.classList.toggle('internal', key !== 'home');
-  const sectionId = sectionTargets[route] ?? facilityDevices.get(route)?.sectionTarget;
+  const sectionId = route === 'home' && location.hash === '#localEvents' ? 'localEvents' :
+    sectionTargets[route] ?? facilityDevices.get(route)?.sectionTarget;
   const target = sectionId ? document.getElementById(sectionId) : null;
   if (target && !target.hidden) jumpToSection(target,focus);
   else {
@@ -1077,6 +1090,12 @@ document.addEventListener('touchend', (event) => {
 document.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive:true });
 
 window.addEventListener('scroll', updateTopbar, { passive:true });
+function refreshEventTimes() {
+  if (!document.hidden && route === 'home') renderLocalEvents(language, icon);
+}
+window.addEventListener('pageshow', refreshEventTimes);
+document.addEventListener('visibilitychange', refreshEventTimes);
+setInterval(refreshEventTimes, 60000);
 window.addEventListener('hashchange', () => {
   if (menu.open) menu.close();
   if (lightbox.open) lightbox.close();
