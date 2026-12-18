@@ -665,14 +665,38 @@ function nearbyPreview(detail) {
   </section>`;
 }
 
+const diningMarks = {
+  all: '<path d="M5 29h38M9 29a15 15 0 0 1 30 0M24 14v-3m-3 0h6M7 33h34l-4 4H11zM14 25q2-5 6-6"/>',
+  closeBy: '<path d="M37 18C37 26 24 38 24 38S11 26 11 18a13 13 0 0 1 26 0ZM16.5 18l7.5-6 7.5 6M18.5 16.5V24h11v-7.5M24 24v-4M15 34c-5 .8-8 2.2-8 4 0 2.8 7.6 5 17 5s17-2.2 17-5c0-1.8-3-3.2-8-4"/>',
+  cafes: '<path d="M8 17h26v6c0 9-5 13-13 13S8 32 8 23zm26 3h3c8 0 7 11-5 10M5 38h34m-27 3h20M16 12c-3-4 4-4 0-8m9 8c-3-4 4-4 0-8"/>',
+  korean: '<path d="M5 23h38c-1 9-8 14-19 14S6 32 5 23zm5 5h28M17 37v3h14v-3M12 20c-2-4 4-4 1-8m6 8c-2-4 4-4 1-8m7 9L41 6m-9 15L44 9"/>',
+  noodles: '<path d="M5 25h38c-1.5 8-8 14-19 14S6.5 33 5 25ZM17 39v3h14v-3M12 12l30-7M12 15l31-5M16 15c3 4-3 6 0 10m5-11c3 4-3 7 0 11m5-12c3 5-3 8 0 12M30 25q3-9 10-3M10 30h28"/>',
+  different: '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="9"/><path d="M4 8v9q3 5 6 0V8M7 8v32m35 0V8q-5 4-4 15l4 2"/>',
+};
+
+function matchesCategory(place, key) {
+  return key === 'all' || place.category === key ||
+    (key === 'closeBy' && place.near) || (key === 'markets' && place.category === 'history');
+}
+
+function diningFilters() {
+  const buttons = Object.entries(diningMarks).map(([key, drawing]) => {
+    const count = dining.filter(place => matchesCategory(place,key)).length;
+    return `<button type="button" data-action="local-filter" data-value="${key}" aria-pressed="${key === placeFilter}">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>
+      <span>${t(key)}</span><small>${count}</small>
+    </button>`;
+  });
+  return `<div class="filters dining-filters" role="group" aria-label="${t('filter')}">${buttons.join('')}</div>`;
+}
+
 function placeResults(tours) {
   const entries = tours ? sights : dining;
   const query = normalize(placeQuery);
   const results = entries.filter((place) => {
-    const matchesFilter = placeFilter === 'all' || place.category === placeFilter ||
-      (placeFilter === 'closeBy' && place.near) || (placeFilter === 'markets' && place.category === 'history');
+    if (!matchesCategory(place,placeFilter)) return false;
     const keywords = [...place.name,...place.area,...(place.menu ?? []),localize(place.about),place.address,t(place.category)];
-    return matchesFilter && (!query || keywords.some((value) => normalize(value).includes(query)));
+    return !query || keywords.some((value) => normalize(value).includes(query));
   });
   return { count:`${results.length} / ${entries.length}`, html:results.map(placeCard).join('') || `<p class="body-copy local-empty">${t('placeEmpty')}</p>` };
 }
@@ -726,13 +750,13 @@ function coursePicker() {
 }
 
 function localDirectory(tours) {
-  const categories = tours ? ['walk','scenery','markets','culture'] : ['closeBy','cafes','korean','noodles','different'];
+  const filters = tours ? filterButtons(['all','walk','scenery','markets','culture'],placeFilter,'local-filter') : diningFilters();
   const { count,html } = placeResults(tours);
   const searchLabel = t(tours ? 'sightSearch' : 'placeSearch');
   return `<section id="local-directory" class="section local-directory" tabindex="-1" aria-labelledby="local-directory-title">
     <h2 id="local-directory-title">${t(tours ? 'sightsDirectory' : 'foodDirectory')}</h2>
     <form class="place-search" data-place-form role="search" aria-label="${searchLabel}"><label for="place-query">${icon('pin')}<span class="visually-hidden">${searchLabel}</span></label><input id="place-query" type="search" placeholder="${searchLabel}" maxlength="80"></form>
-    ${filterButtons(['all',...categories],placeFilter,'local-filter')}
+    ${filters}
     <p class="local-directory-count" lang="en"><span id="place-count" role="status">${count}</span> ${tours ? 'PLACES' : 'FOOD & CAFÉS'}</p>
     <div id="places">${html}</div>
     ${link(tours ? '#local/food' : '#local/tours',`<span>${t(tours ? 'food' : 'homeTours')}</span>${icon('forward')}`,'nearby-all local-other-guide')}
