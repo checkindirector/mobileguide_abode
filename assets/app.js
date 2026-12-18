@@ -95,6 +95,7 @@ let galleryRoom = 'all';
 let placeFilter = 'all';
 let placeQuery = '';
 let selectedCourse = null;
+const localSelections = new Map();
 let lightboxIndex = 0;
 let lightboxPhotos = [];
 let toastTimeout;
@@ -674,20 +675,29 @@ const diningMarks = {
   different: '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="9"/><path d="M4 8v9q3 5 6 0V8M7 8v32m35 0V8q-5 4-4 15l4 2"/>',
 };
 
+const tourMarks = {
+  all: '<path d="M21 11l-4-2-13 5v29l13-5 12 5 15-5V9l-7 2M17 9v29m12-9v14M37 13c0 6-8 14-8 14s-8-8-8-14a8 8 0 1 1 16 0Z"/><circle cx="29" cy="13" r="3"/>',
+  walk: '<circle cx="28" cy="8" r="4"/><path d="m10 27 4-9 9-4 6 2 4 8 7 2m-17-12-5 15-3 8-8 5m20-25-3 11 8 5 4 10M18 29l6-1M8 14h5m-9 5h4"/>',
+  scenery: '<circle cx="33" cy="12" r="5"/><path d="M4 32 18 11l14 21M12 20l5 2 4-4 4 3m1 2 5-5 13 14H4m4 5h18m5 0h9m-24 5h17"/>',
+  markets: '<path d="M8 19v21h32V19M4 15l5-8h30l5 8v2a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0zm1 0h38M14 15l2-8m8 0v8m8-8 2 8M8 31h32M14 31v-5h7v5m6 0v-5h7v5"/>',
+  history: '<path d="M14 6h20M17 6q-2 6-11 6l4 4h28l4-4q-9 0-11-6M13 16v5m22-5v5M19 16v5m10-5v5M10 21h28q2 3 7 3l-4 4H7l-4-4q5 0 7-3ZM9 28v12m30-12v12M15 28v12m18-12v12M20 40v-5a4 4 0 0 1 8 0v5M5 40h38M2 44h44"/>',
+  culture: '<rect x="5" y="8" width="38" height="27" rx="2"/><path d="M10 13h28v17H10zM10 28l8-8 6 6 5-5 9 8M24 35v6m-7 0h14"/><circle cx="25" cy="17" r="2"/>',
+};
+
 function matchesCategory(place, key) {
-  return key === 'all' || place.category === key ||
-    (key === 'closeBy' && place.near) || (key === 'markets' && place.category === 'history');
+  return key === 'all' || place.category === key || (key === 'closeBy' && place.near);
 }
 
-function diningFilters() {
-  const buttons = Object.entries(diningMarks).map(([key, drawing]) => {
-    const count = dining.filter(place => matchesCategory(place,key)).length;
-    return `<button type="button" data-action="local-filter" data-value="${key}" aria-pressed="${key === placeFilter}">
+function localFilters(tours) {
+  const places = tours ? sights : dining;
+  const buttons = Object.entries(tours ? tourMarks : diningMarks).map(([key, drawing]) => {
+    const count = places.filter(place => matchesCategory(place,key)).length;
+    return `<button type="button" data-action="local-filter" data-value="${key}" aria-pressed="${key === placeFilter}" aria-controls="places">
       <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>
       <span>${t(key)}</span><small>${count}</small>
     </button>`;
   });
-  return `<div class="filters dining-filters" role="group" aria-label="${t('filter')}">${buttons.join('')}</div>`;
+  return `<div class="filters ${tours ? 'tour' : 'dining'}-filters" role="group" aria-label="${t('filter')}">${buttons.join('')}</div>`;
 }
 
 function placeResults(tours) {
@@ -750,13 +760,12 @@ function coursePicker() {
 }
 
 function localDirectory(tours) {
-  const filters = tours ? filterButtons(['all','walk','scenery','markets','culture'],placeFilter,'local-filter') : diningFilters();
   const { count,html } = placeResults(tours);
   const searchLabel = t(tours ? 'sightSearch' : 'placeSearch');
   return `<section id="local-directory" class="section local-directory" tabindex="-1" aria-labelledby="local-directory-title">
     <h2 id="local-directory-title">${t(tours ? 'sightsDirectory' : 'foodDirectory')}</h2>
     <form class="place-search" data-place-form role="search" aria-label="${searchLabel}"><label for="place-query">${icon('pin')}<span class="visually-hidden">${searchLabel}</span></label><input id="place-query" type="search" placeholder="${searchLabel}" maxlength="80"></form>
-    ${filters}
+    ${localFilters(tours)}
     <p class="local-directory-count" lang="en"><span id="place-count" role="status">${count}</span> ${tours ? 'PLACES' : 'FOOD & CAFÉS'}</p>
     <div id="places">${html}</div>
     ${link(tours ? '#local/food' : '#local/tours',`<span>${t(tours ? 'food' : 'homeTours')}</span>${icon('forward')}`,'nearby-all local-other-guide')}
@@ -765,19 +774,18 @@ function localDirectory(tours) {
 
 function localPage(path) {
   const [detail] = path.split('/');
-  if (!detail) {
-    return `${pageHeading('LOCAL NOTES',t('localTitle'),t('localIntro'))}<section class="section local-entries">
-      ${link('#local/food',`${icon('food')}<span><strong>${t('food')}</strong><small>${t('homeFoodMore').replace('{n}',dining.length)}</small></span>${icon('forward')}`)}
-      ${link('#local/tours',`${icon('compass')}<span><strong>${t('homeTours')}</strong><small>${tourSummary()}</small></span>${icon('forward')}`)}
-    </section>`;
-  }
   const tours = detail === 'tours';
+  const tabs = `<nav class="local-tabs" aria-label="${t('local')}">
+    <a href="#local/food"${tours ? '' : ' aria-current="page"'}>${t('diningTab')}</a>
+    <a href="#local/tours"${tours ? ' aria-current="page"' : ''}>${t('homeTours')}</a>
+  </nav>`;
   const header = tours ? coursePicker() : pageHeading('LOCAL NOTES / FOOD & CAFÉS',t('food'),t('localFoodIntro'));
-  return header + localDirectory(tours);
+  return tabs + header + localDirectory(tours);
 }
 
 function getRoute() {
   const fragment = location.hash.slice(1);
+  if (fragment === 'local') return 'local/food';
   if (fragment === 'guide/parking') return 'location/parking';
   if (extraRoutes.includes(fragment) || navigation.some(([name]) => name === fragment) || guides.some(({ id }) => `guide/${id}` === fragment)) return fragment;
   if (facilityAreas.has(fragment) || facilityDevices.has(fragment)) return fragment;
@@ -815,7 +823,10 @@ function renderChrome() {
   document.querySelector('#active-language').textContent = languages.find(({ code }) => code === language).short;
   document.querySelector('#language-options').innerHTML = languages.map(({ code, name }) => `<button type="button" lang="${code}" data-action="language" data-value="${code}" aria-pressed="${code === language}">${name}</button>`).join('');
   bottom.setAttribute('aria-label',t('quick'));
-  bottom.innerHTML = navigation.filter(([name]) => name !== 'location').map(([name, symbol]) => `<a href="#${name}"${active === name ? ' aria-current="page"' : ''}>${icon(symbol)}<span>${t(name)}</span></a>`).join('');
+  bottom.innerHTML = navigation.filter(([name]) => name !== 'location').map(([name, symbol]) => {
+    const target = name === 'local' ? 'local/food' : name;
+    return `<a href="#${target}"${active === name ? ' aria-current="page"' : ''}>${icon(symbol)}<span>${t(name)}</span></a>`;
+  }).join('');
   bottom.hidden = false;
   menu.innerHTML = `<div class="drawer-inner"><div class="drawer-header"><h2 id="menu-label" class="visually-hidden">${t('menu')}</h2><div class="drawer-brand">${brandMark}</div>${iconAction('close-menu','close',t('menuClose'),'icon-button drawer-close')}</div><nav aria-label="${t('menu')}">${menuLinks()}</nav><div class="drawer-footer"><strong>STAY ABODE</strong><small>SEOUL · SEOGYO</small></div></div>`;
   helpTrigger.innerHTML = `${icon('message')}<span>${t('helpTitle')}</span>`;
@@ -841,9 +852,16 @@ function render({ resetScroll = false, focus = false } = {}) {
   const before = route;
   route = getRoute();
   if (route !== before) {
-    placeQuery = '';
-    placeFilter = 'all';
-    selectedCourse = route.startsWith('local/tours/') ? route.split('/')[2] : null;
+    if (before.startsWith('local/') && route.startsWith('local/')) {
+      const tab = before.split('/').slice(0,2).join('/');
+      localSelections.set(tab, { placeQuery, placeFilter, selectedCourse });
+    } else {
+      localSelections.clear();
+    }
+    const saved = localSelections.get(route);
+    placeQuery = saved?.placeQuery ?? '';
+    placeFilter = saved?.placeFilter ?? 'all';
+    selectedCourse = route.startsWith('local/tours/') ? route.split('/')[2] : saved?.selectedCourse ?? null;
   }
   const homeTitle = language === 'ko' ? '스테이 어보드 · STAY ABODE | 서울 서교동 숙소' : 'STAY ABODE | A stay in Seogyo, Seoul';
   renderChrome();
@@ -866,7 +884,7 @@ function render({ resetScroll = false, focus = false } = {}) {
     if (focus) {
       const returnDevice = facilityDevices.get(before)?.device;
       const returnTile = returnDevice ? document.getElementById(`facility-link-${returnDevice.id}`) : null;
-      const activeArea = main.querySelector('.facility-tabs [aria-current="page"]');
+      const activeArea = main.querySelector('.facility-tabs [aria-current="page"], .local-tabs [aria-current="page"]');
       const activeTab = main.querySelector('.checkin-tabs [aria-selected="true"]');
       (returnTile ?? activeArea ?? activeTab ?? main).focus({ preventScroll:true });
     }
@@ -954,7 +972,10 @@ document.addEventListener('click', (event) => {
   if (anchor) {
     if (menu.open) menu.close();
     if (helpPanel.open) helpPanel.close();
-    if (anchor.hash === location.hash && anchor.hash === '#home') window.scrollTo({ top:0 });
+    if (anchor.hash === location.hash && ['#home','#local/food','#local/tours'].includes(anchor.hash)) {
+      event.preventDefault();
+      window.scrollTo({ top:0, behavior:'instant' });
+    }
     if (anchor.hash === location.hash && sectionTargets[route]) {
       const target = document.getElementById(sectionTargets[route]);
       if (target) {

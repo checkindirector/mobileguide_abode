@@ -492,14 +492,29 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .faq .parking-address { margin-block: 10px 0; }
 .faq .text-link { margin-bottom: 4px; padding-left: 0; }
 .text-link { text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding-inline: 5px; font-size: 13px; font-weight: 700; }
-.local-entries a { display: grid; grid-template-columns: 26px minmax(0,1fr) 21px; align-items: center; gap: 13px; min-height: 76px; padding: 12px 1px; border-top: 1px solid var(--line); }
-.local-entries a:last-child { border-bottom: 1px solid var(--line); }
-.local-entries a > svg { color: var(--journal-umber); }
-.local-entries small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+main[data-page^="local/"] {
+  --local-top: calc(var(--topbar) + env(safe-area-inset-top, 0px));
+  --local-offset: calc(var(--local-top) + 80px);
+}
+.local-tabs {
+  position: sticky; top: var(--local-top); z-index: 3;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  padding: 9px var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.local-tabs a {
+  display: grid; place-items: center; min-height: 48px; padding: 6px 4px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--white);
+  font-size: clamp(14px, 3.85vw, 16px); font-weight: 700; line-height: 1.25;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+}
+.local-tabs a[aria-current] { background: var(--sand); border-color: var(--oak); color: var(--journal-umber); }
+.local-tabs a:focus-visible { outline-offset: 2px; }
+.local-tabs + .page-heading { padding-top: 24px; }
 .local-directory { padding-top: 31px; }
 [data-page^="local/food"] .page-heading + .local-directory { padding-top: 6px; }
 .local-course-picker { padding-block: 12px 20px; background: var(--sand); }
-.local-directory, .local-place, .local-course-detail, .local-course-choices button { scroll-margin-top: calc(var(--topbar) + 14px); }
+.local-directory, .local-place, .local-course-detail, .local-course-choices button,
+main[data-page^="local/"] :is(.local-directory, .local-course-picker) :focus-visible { scroll-margin-top: var(--local-offset); }
 .local-directory h2 { font-size: 24px; font-weight: 750; line-height: 1.25; }
 .local-directory-count { margin: 17px 0 13px; padding-left: 8px; border-left: 3px solid var(--oak); color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 .place-search { display: grid; grid-template-columns: 38px minmax(0,1fr); align-items: center; margin: 18px 0 7px; background: #EEEAE3; border-radius: 4px; }
@@ -507,31 +522,29 @@ main[data-page^="guide/facilities"] .facility-heading h1 { font-size: clamp(30px
 .place-search label svg { width: 17px; height: 17px; }
 .place-search input { width: 100%; min-height: 53px; min-width: 0; padding: 0 10px 0 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; }
 .place-search input:focus-visible { outline-offset: -3px; }
-.local-directory .filters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 0; }
-.local-directory .filters button { min-height: 44px; padding: 6px; border-color: transparent; background: #E9E2D7; font-size: 13px; font-weight: 650; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
-.local-directory .filters button[aria-pressed="true"] { border-color: var(--journal-umber); color: var(--white); background: var(--journal-umber); font-weight: 750; }
-.local-directory .dining-filters { margin-top: 14px; gap: 8px; }
-.local-directory .dining-filters button {
+.local-directory .filters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 14px 0 0; }
+.local-directory .filters button {
   position: relative; display: grid; grid-template-rows: 37px 1fr; place-items: center;
   min-width: 0; min-height: 87px; gap: 5px; padding: 12px 4px 11px;
   border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink);
-  font-size: clamp(13px, 3.7vw, 16px); font-weight: 700; text-wrap: balance;
+  font-size: clamp(13px, 3.7vw, 16px); font-weight: 700; line-height: 1.3;
+  word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
 }
-.dining-filters svg { width: 37px; height: 37px; color: var(--journal-umber); }
-.dining-filters small {
+.local-directory .filters svg { width: 37px; height: 37px; color: var(--journal-umber); }
+.local-directory .filters small {
   position: absolute; top: 7px; right: 8px; color: var(--muted);
   font-size: 12px; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums;
 }
-.local-directory .dining-filters button[aria-pressed="true"] {
+.local-directory .filters button[aria-pressed="true"] {
   background: var(--sand); border-color: var(--oak); color: var(--journal-umber);
 }
-.dining-filters [aria-pressed="true"] small { color: inherit; }
-.dining-filters button:active svg { transform: translateY(1px); }
-.local-directory .dining-filters button:lang(en) { font-size: clamp(12px, 3.45vw, 15px); }
+.local-directory .filters [aria-pressed="true"] small { color: inherit; }
+.local-directory .filters button:active svg { transform: translateY(1px); }
+.local-directory .filters button:lang(en) { font-size: clamp(12px, 3.45vw, 15px); }
 @media (max-width: 370px) {
-  .local-directory .dining-filters { gap: 5px; }
-  .local-directory .dining-filters button { padding-inline: 2px; font-size: 12px; }
-  .dining-filters small { right: 5px; top: 5px; }
+  .local-directory .filters { gap: 5px; }
+  .local-directory .filters button { padding-inline: 2px; font-size: 12px; }
+  .local-directory .filters small { right: 5px; top: 5px; }
 }
 .local-place { padding: 21px 0 13px; border-top: 1px solid var(--line); }
 .local-place-overline { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; margin-bottom: 9px; color: var(--journal-umber); font-size: 12px; font-weight: 650; }
